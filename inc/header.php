@@ -13,14 +13,14 @@
 <!-- Meta Tags for Google+ -->
 <meta itemprop="name" content="<?php echo club_short_name_html(); ?> National Salon 2026">
 <meta itemprop="description" content="44th National Salon by <?php echo club_short_name_html(); ?>">
-<meta itemprop="image" content="https://salon.ypsbengaluru.in/img/44NS2026.png">
+<meta itemprop="image" content="<?php echo salon_logo_url_html(); ?>">
 
 <!-- Facebook Tags -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://salon.ypsbengaluru.in">
+<meta property="og:url" content="<?php echo salon_website_url_html(); ?>">
 <meta property="og:title" content="<?php echo club_short_name_html(); ?> National Salon 2026">
 <meta property="og:description" content="44th National Salon by <?php echo club_short_name_html(); ?>">
-<meta property="og:image" content="https://salon.ypsbengaluru.in/img/44NS2026.png">
+<meta property="og:image" content="<?php echo salon_logo_url_html(); ?>">
 <!-- <meta property="og:image_alt" content="https://salon.ypsbengaluru.in/img/IDS2026.png"> -->
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1080">
@@ -34,7 +34,7 @@
 <meta name="twitter:title" content="<?php echo club_short_name_html(); ?> National Salon 2026">
 <meta name="twitter:description" content="44th National Salon by <?php echo club_short_name_html(); ?>">
 <meta name="twitter:creator" content="@ypsbengaluru">
-<meta name="twitter:image" content="https://salon.ypsbengaluru.in/img/44NS2026.png">
+<meta name="twitter:image" content="<?php echo salon_logo_url_html(); ?>">
 
 <link rel="shortcut icon" type="<?php echo site_favicon_link_type_html(); ?>" href="<?php echo site_favicon_link_href_html(); ?>">
 

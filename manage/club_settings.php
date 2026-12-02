@@ -114,6 +114,13 @@ $config = club_config();
 									value="<?php echo club_estd_date_html(); ?>">
 								<p class="text-muted small">Used on the home page to show how many years the club has been established.</p>
 							</div>
+							<div class="col-sm-8">
+								<label for="host_phone">Host Phone Number</label>
+								<input type="text" class="form-control" name="host_phone" id="host_phone"
+									value="<?php echo host_phone_html(); ?>"
+									placeholder="+91-9513-YPS-BLR (+91-9513-977-257)">
+								<p class="text-muted small">Shown in the site footer after “Phone:”.</p>
+							</div>
 						</div>
 						<div class="row form-group">
 							<div class="col-sm-6">
@@ -181,6 +188,61 @@ $config = club_config();
 								<input type="text" class="form-control" name="facebook_link_label" id="facebook_link_label"
 									value="<?php echo facebook_link_label_html(); ?>"
 									placeholder="e.g. /ypsbengaluru">
+							</div>
+						</div>
+						<div class="row form-group">
+							<div class="col-sm-8">
+								<label for="membership_join_url">Membership join URL (footer)</label>
+								<input type="url" class="form-control" name="membership_join_url" id="membership_join_url"
+									value="<?php echo membership_join_url_raw_html(); ?>"
+									placeholder="https://www.ypsbengaluru.com/membership-join/">
+								<p class="text-muted small">“Become a member” link in the footer. Can differ from Website (with www). Leave blank to use that website plus <code>/membership-join/</code>.</p>
+							</div>
+							<div class="col-sm-4">
+								<label for="membership_join_label">Membership link text (footer)</label>
+								<input type="text" class="form-control" name="membership_join_label" id="membership_join_label"
+									value="<?php echo membership_join_label_raw_html(); ?>"
+									placeholder="Become a Member of YPS">
+								<p class="text-muted small">Leave blank for “Become a Member of” plus the club short name.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="hpanel">
+					<div class="panel-heading"><h4>Salon</h4></div>
+					<div class="panel-body">
+						<div class="row form-group">
+							<div class="col-sm-8">
+								<label for="salon_website_url">Salon Website URL</label>
+								<input type="url" class="form-control" name="salon_website_url" id="salon_website_url"
+									value="<?php echo salon_website_url_html(); ?>"
+									placeholder="https://salon.ypsbengaluru.in">
+								<p class="text-muted small">Public URL of this salon contest site (e.g. Open Graph <code>og:url</code> in the page header).</p>
+							</div>
+						</div>
+						<div class="row form-group">
+							<div class="col-sm-8">
+								<label for="salon_logo_url">Salon Logo URL</label>
+								<input type="url" class="form-control" name="salon_logo_url" id="salon_logo_url"
+									value="<?php echo salon_logo_url_raw_html(); ?>"
+									placeholder="https://salon.ypsbengaluru.in/img/44NS2026.png">
+								<p class="text-muted small">Share image for social meta tags (<code>og:image</code>, etc.). Leave blank to use Salon Website URL plus <code>/img/44NS2026.png</code>.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="hpanel">
+					<div class="panel-heading"><h4>Footer “about” paragraph</h4></div>
+					<div class="panel-body">
+						<div class="row form-group">
+							<div class="col-sm-12">
+								<label for="footer_about">About text (right column of site footer)</label>
+								<textarea class="form-control" name="footer_about" id="footer_about" rows="8"><?php echo club_footer_about_raw_html(); ?></textarea>
+								<p class="text-muted small">HTML is allowed (e.g. <code>&lt;a class="white" ...&gt;</code>). Placeholders:
+									<code>{website_url}</code>, <code>{club_name}</code>, <code>{club_short_name}</code>,
+									<code>{city}</code> (from postal address), <code>{estd_year}</code> (from Estd Date).</p>
 							</div>
 						</div>
 					</div>

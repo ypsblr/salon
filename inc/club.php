@@ -9,11 +9,16 @@ if (!function_exists("club_config")) {
 			"club_name",
 			"club_short_name",
 			"estd_date",
+			"host_phone",
 			"yps_website_without_www",
 			"yps_website_with_www",
 			"yps_website_link_label",
 			"facebook_url",
 			"facebook_link_label",
+			"membership_join_url",
+			"membership_join_label",
+			"salon_website_url",
+			"salon_logo_url",
 			"contact_email",
 			"salon_email",
 			"contest_email",
@@ -31,12 +36,15 @@ if (!function_exists("club_config")) {
 			"state",
 			"country",
 			"pincode",
+			"footer_about",
 		);
 	}
 
 	function club_config_ini_line($key, $value) {
 		if ($value === "")
 			return $key . " = ";
+		if ($key === "footer_about")
+			$value = preg_replace('/\s+/u', ' ', trim(str_replace(array("\r\n", "\r", "\n"), " ", $value)));
 		$escaped = str_replace(array("\\", "\""), array("\\\\", "\\\""), $value);
 		return $key . ' = "' . $escaped . '"';
 	}
@@ -115,6 +123,17 @@ if (!function_exists("club_config")) {
 		return date_diff($estd, date_create());
 	}
 
+	function host_phone() {
+		$phone = club_config("host_phone");
+		if ($phone === "")
+			$phone = "+91-9513-YPS-BLR (+91-9513-977-257)";
+		return $phone;
+	}
+
+	function host_phone_html() {
+		return htmlspecialchars(host_phone(), ENT_QUOTES, "UTF-8");
+	}
+
 	function yps_website_without_www() {
 		$url = club_config("yps_website_without_www");
 		if ($url === "")
@@ -171,6 +190,110 @@ if (!function_exists("club_config")) {
 
 	function facebook_link_label_html() {
 		return htmlspecialchars(facebook_link_label(), ENT_QUOTES, "UTF-8");
+	}
+
+	function membership_join_url_raw() {
+		return club_config("membership_join_url");
+	}
+
+	function membership_join_url_raw_html() {
+		return htmlspecialchars(membership_join_url_raw(), ENT_QUOTES, "UTF-8");
+	}
+
+	function membership_join_url() {
+		$url = membership_join_url_raw();
+		if ($url === "")
+			$url = yps_website_with_www() . "/membership-join/";
+		return $url;
+	}
+
+	function membership_join_url_html() {
+		return htmlspecialchars(membership_join_url(), ENT_QUOTES, "UTF-8");
+	}
+
+	function membership_join_label_raw() {
+		return club_config("membership_join_label");
+	}
+
+	function membership_join_label_raw_html() {
+		return htmlspecialchars(membership_join_label_raw(), ENT_QUOTES, "UTF-8");
+	}
+
+	function membership_join_label() {
+		$label = membership_join_label_raw();
+		if ($label === "")
+			$label = "Become a Member of " . club_short_name();
+		return $label;
+	}
+
+	function membership_join_label_html() {
+		return htmlspecialchars(membership_join_label(), ENT_QUOTES, "UTF-8");
+	}
+
+	function salon_website_url() {
+		$url = club_config("salon_website_url");
+		if ($url === "")
+			$url = "https://salon.ypsbengaluru.in";
+		return rtrim($url, "/");
+	}
+
+	function salon_website_url_html() {
+		return htmlspecialchars(salon_website_url(), ENT_QUOTES, "UTF-8");
+	}
+
+	function salon_logo_url_raw() {
+		return club_config("salon_logo_url");
+	}
+
+	function salon_logo_url_raw_html() {
+		return htmlspecialchars(salon_logo_url_raw(), ENT_QUOTES, "UTF-8");
+	}
+
+	function salon_logo_url() {
+		$url = salon_logo_url_raw();
+		if ($url === "")
+			$url = salon_website_url() . "/img/44NS2026.png";
+		return $url;
+	}
+
+	function salon_logo_url_html() {
+		return htmlspecialchars(salon_logo_url(), ENT_QUOTES, "UTF-8");
+	}
+
+	function club_footer_about_default() {
+		return '<a href="{website_url}" target="_blank" class="white">{club_name} ({club_short_name}) {city}</a>, '
+			. 'the hosts for this contest, is a not-for-profit organization started in {estd_year} to further the Art of Photography. '
+			. 'With over 600 members, {club_short_name} is among the largest Photography Clubs in India and also boasts of hosting 50 National and '
+			. 'International Salons. It has been nurtured by doyens of Indian Photography like Late Mr. T N A Perumal, '
+			. 'Late Mr. E Hanumantha Rao and Late Mr. C Rajagopal. The club conducts regular slide-shows on every first and '
+			. 'third Saturday of the month, alongside exhibitions and workshops, for the benefit of its members.';
+	}
+
+	function club_footer_about_raw() {
+		$text = club_config("footer_about");
+		if ($text === "")
+			$text = club_footer_about_default();
+		return $text;
+	}
+
+	function club_footer_about_raw_html() {
+		return htmlspecialchars(club_footer_about_raw(), ENT_QUOTES, "UTF-8");
+	}
+
+	function club_footer_about_html() {
+		$tpl = club_footer_about_raw();
+		$estd_year = substr(club_estd_date(), 0, 4);
+		$city_name = city();
+		if ($city_name === "")
+			$city_name = "Bengaluru";
+		$map = array(
+			"{website_url}" => yps_website_without_www_html(),
+			"{club_name}" => club_name_html(),
+			"{club_short_name}" => club_short_name_html(),
+			"{city}" => htmlspecialchars($city_name, ENT_QUOTES, "UTF-8"),
+			"{estd_year}" => htmlspecialchars($estd_year, ENT_QUOTES, "UTF-8"),
+		);
+		return str_replace(array_keys($map), array_values, $map);
 	}
 
 	function contact_email() {

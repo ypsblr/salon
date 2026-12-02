@@ -25,11 +25,11 @@ color:#fff !important;
 						<?php echo address_line2_html(); ?><br/>
 						<?php echo city_html(); ?> - <?php echo pincode_html(); ?>.<br/>
 						Email: <a href="mailto:<?php echo salon_email_html(); ?>" class="white"><?php echo salon_email_html(); ?></a><br/>
-						Phone: +91-9513-<?php echo club_short_name_html(); ?>-BLR (+91-9513-977-257)
+						Phone: <?php echo host_phone_html(); ?>
 						<br><br>
 						<a href="<?php echo yps_website_without_www_html(); ?>" target="_blank"  class="white"><i class="fa fa-globe"></i> <?php echo yps_website_link_label_html(); ?></a><br/>
 						<a href="<?php echo facebook_url_html(); ?>" target="_blank" class="white"><i class="fa fa-facebook-square"></i> <?php echo facebook_link_label_html(); ?></a><br/>
-						<a href="<?php echo yps_website_with_www_html(); ?>/membership-join/" target="_blank" class="white"><i class="fa fa-globe"></i> Become a Member of <?php echo club_short_name_html(); ?></a>
+						<a href="<?php echo membership_join_url_html(); ?>" target="_blank" class="white"><i class="fa fa-globe"></i> <?php echo membership_join_label_html(); ?></a>
 					</p>
 				</div>
 				<div class="content social">
@@ -40,13 +40,7 @@ color:#fff !important;
 			<div class="col-sm-6">
 				<a href="<?php echo yps_website_without_www_html(); ?>" target="_blank"><h3 class="text-color white"><span><?php echo club_name_html(); ?></span></h3></a>
 				<div class="content">
-					<p><a href="<?php echo yps_website_without_www_html(); ?>" target="_blank" class="white"><?php echo club_name_html(); ?> (<?php echo club_short_name_html(); ?>) Bengaluru</a>,
-						the hosts for this contest, is a not-for-profit organization started in 1971 to further the Art of Photography.
-						With over 600 members, <?php echo club_short_name_html(); ?> is among the largest Photography Clubs in India and also boasts of hosting 50 National and
-						International Salons. It has been nurtured by doyens of Indian Photography like Late Mr. T N A Perumal,
-						Late Mr. E Hanumantha Rao and Late Mr. C Rajagopal. The club conducts regular slide-shows on every first and
-						third Saturday of the month, alongside exhibitions and workshops, for the benefit of its members.
-					</p>
+					<p><?php echo club_footer_about_html(); ?></p>
 				</div>
 			</div>
         </div>
