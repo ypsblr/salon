@@ -53,10 +53,8 @@ color:#fff !important;
         <div class="row">
 			<div class="col-sm-12">
 				<p>
-					&copy; <?php echo club_short_name_html(); ?> 2016. <a href="term_condition.php" target="_blank" class="white">Terms &amp; Conditions</a>
-					 | Design &amp; Developed by <?php echo club_short_name_html(); ?> Bangalore in consultation with <a href="http://www.imcanny.com/"  target="_blank" class="white">www.imcanny.com</a>
-				</p>
-			</div>
+                &copy; YPS 2016. <a href="term_condition.php" target="_blank" class="white">Terms &amp; Conditions</a>
+                | Design &amp; Developed by YPS Bangalore in consultation with <a href="http://www.imcanny.com/"  target="_blank" class="white">www.imcanny.com</a>			</div>
         </div>
 	</div>
 </footer> <!-- Style Toggle -->
