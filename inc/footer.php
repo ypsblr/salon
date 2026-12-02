@@ -39,8 +39,8 @@ color:#fff !important;
 			<!-- Subscribe -->
 			<div class="col-sm-6">
 				<a href="<?php echo yps_website_without_www_html(); ?>" target="_blank"><h3 class="text-color white"><span><?php echo club_name_html(); ?></span></h3></a>
-				<div class="content">
-					<p><?php echo club_footer_about_html(); ?></p>
+				<div class="content footer-about">
+					<div><?php echo club_footer_about_html(); ?></div>
 				</div>
 			</div>
         </div>
@@ -50,12 +50,12 @@ color:#fff !important;
 			</div>
         </div>
         <!-- Copyrights -->
-        <div class="row">
+        <div class="row footer-copyright">
 			<div class="col-sm-12">
-            <p>
-                &copy; YPS 2016. <a href="term_condition.php" target="_blank" class="white">Terms &amp; Conditions</a>
-                | Design &amp; Developed by YPS Bangalore in consultation with <a href="http://www.imcanny.com/"  target="_blank" class="white">www.imcanny.com</a>
-			</p>
+				<p class="white" style="margin-bottom: 0;">
+					&copy; <?php echo club_short_name_html(); ?> <?php echo date('Y'); ?>. <a href="term_condition.php" target="_blank" class="white">Terms &amp; Conditions</a>
+					| Design &amp; Developed by <?php echo club_short_name_html(); ?> <?php echo city_html(); ?> in consultation with <a href="http://www.imcanny.com/" target="_blank" class="white">www.imcanny.com</a>
+				</p>
 			</div>
         </div>
 	</div>

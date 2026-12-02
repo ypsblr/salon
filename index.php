@@ -277,7 +277,9 @@ table th, td {
 			</div>	<!-- row -->
 			<!-- FOOTER -->
 			<div class="row">
-				<?php include_once("inc/footer.php") ;?>
+				<div class="col-xs-12">
+					<?php include_once("inc/footer.php") ;?>
+				</div>
 			</div>
         </div>		<!-- container -->
 	</div>			<!-- wrapper -->

@@ -56,9 +56,8 @@ h6,
   min-height: 100%;
   height: auto !important; /* for older versions of IE */
   height: 100%;
-  margin-bottom: -348px; /* footer height + margin */
-  /*padding-top: 20px; /* margin */
-  padding-bottom: 348px; /* footer height + margin */
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
 a {text-decoration: none !important; }
 
@@ -637,8 +636,13 @@ a {text-decoration: none !important; }
 /* ===== Footer ===== */
 
 footer {
-  padding: 20px 0;
+  padding: 20px 0 30px;
   margin-top: 50px;
+}
+footer .footer-copyright {
+  margin-top: 10px;
+  padding-top: 10px;
+  clear: both;
 }
 footer h3 {
   padding-bottom: 10px;
