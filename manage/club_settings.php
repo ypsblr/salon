@@ -252,6 +252,21 @@ $config = club_config();
 				</div>
 
 				<div class="hpanel">
+					<div class="panel-heading"><h4>About Host (Home Page)</h4></div>
+					<div class="panel-body">
+						<div class="row form-group">
+							<div class="col-sm-12">
+								<label for="home_about_host">Intro text on the home page</label>
+								<textarea class="form-control" name="home_about_host" id="home_about_host" rows="8"><?php echo club_home_about_host_raw_html(); ?></textarea>
+								<p class="text-muted small">HTML is allowed. Placeholders:
+									<code>{club_name}</code>, <code>{club_short_name}</code>, <code>{estd_years}</code>,
+									<code>{website_url}</code>, <code>{contest_name}</code> (current salon from the database).</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="hpanel">
 					<div class="panel-heading"><h4>Footer “about” paragraph</h4></div>
 					<div class="panel-body">
 						<div class="row form-group">

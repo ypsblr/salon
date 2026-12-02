@@ -39,13 +39,14 @@ if (!function_exists("club_config")) {
 			"country",
 			"pincode",
 			"footer_about",
+			"home_about_host",
 		);
 	}
 
 	function club_config_ini_line($key, $value) {
 		if ($value === "")
 			return $key . " = ";
-		if ($key === "footer_about")
+		if ($key === "footer_about" || $key === "home_about_host")
 			$value = preg_replace('/\s+/u', ' ', trim(str_replace(array("\r\n", "\r", "\n"), " ", $value)));
 		$escaped = str_replace(array("\\", "\""), array("\\\\", "\\\""), $value);
 		return $key . ' = "' . $escaped . '"';
@@ -316,6 +317,38 @@ if (!function_exists("club_config")) {
 			"{club_short_name}" => club_short_name_html(),
 			"{city}" => htmlspecialchars($city_name, ENT_QUOTES, "UTF-8"),
 			"{estd_year}" => htmlspecialchars($estd_year, ENT_QUOTES, "UTF-8"),
+		);
+		return str_replace(array_keys($map), array_values($map), $tpl);
+	}
+
+	function club_home_about_host_default() {
+		return '<b>{club_name}</b> ({club_short_name}) is one of the oldest photo clubs in India with {estd_years} '
+			. 'successful years behind it. Over the last few years, {club_short_name} has gone through a digital transformation modernizing its services. '
+			. 'Visit <a href="{website_url}" target="_blank">{club_short_name} Website</a> to know more. We are pleased to welcome you '
+			. 'to <b>{contest_name}</b>. Find more details of the salon below. We aim to make your participation experience seamless '
+			. 'and memorable.';
+	}
+
+	function club_home_about_host_raw() {
+		$text = club_config("home_about_host");
+		if ($text === "")
+			$text = club_home_about_host_default();
+		return $text;
+	}
+
+	function club_home_about_host_raw_html() {
+		return htmlspecialchars(club_home_about_host_raw(), ENT_QUOTES, "UTF-8");
+	}
+
+	function club_home_about_host_html($contest_name = "") {
+		$tpl = club_home_about_host_raw();
+		$years = club_age()->format("%y");
+		$map = array(
+			"{website_url}" => yps_website_without_www_html(),
+			"{club_name}" => club_name_html(),
+			"{club_short_name}" => club_short_name_html(),
+			"{estd_years}" => htmlspecialchars($years, ENT_QUOTES, "UTF-8"),
+			"{contest_name}" => htmlspecialchars($contest_name, ENT_QUOTES, "UTF-8"),
 		);
 		return str_replace(array_keys($map), array_values($map), $tpl);
 	}
