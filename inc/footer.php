@@ -22,8 +22,9 @@ color:#fff !important;
 						<b><u><?php echo club_contact2_label_html(); ?></u></b>: <?php echo club_contact2_name_html(); ?> | <?php echo club_contact2_email_html(); ?><br><br>
 						<strong><?php echo club_name_html(); ?> Bengaluru</strong><br/>
 						<?php echo address_line1_html(); ?><br/>
-						<?php echo address_line2_html(); ?><br/>
-						<?php echo city_html(); ?> - <?php echo pincode_html(); ?>.<br/>
+						<?php if (address_line2() !== "") { echo address_line2_html() . "<br/>"; } ?>
+						<?php echo city_html(); ?>, <?php echo state_html(); ?>,<br/>
+                        <?php echo country_html(); ?> - <?php echo pincode_html(); ?>.<br/>
 						Email: <a href="mailto:<?php echo salon_email_html(); ?>" class="white"><?php echo salon_email_html(); ?></a><br/>
 						Phone: <?php echo host_phone_html(); ?>
 						<br><br>

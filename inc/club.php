@@ -317,7 +317,7 @@ if (!function_exists("club_config")) {
 			"{city}" => htmlspecialchars($city_name, ENT_QUOTES, "UTF-8"),
 			"{estd_year}" => htmlspecialchars($estd_year, ENT_QUOTES, "UTF-8"),
 		);
-		return str_replace(array_keys($map), array_values, $map);
+		return str_replace(array_keys($map), array_values($map), $tpl);
 	}
 
 	function contact_email() {

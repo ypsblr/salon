@@ -109,15 +109,22 @@ function refreshCaptcha(){
 					<h2 class="headline first-child first-child-m text-color">
 						<span class="border-color">Our Address</span>
 					</h2>
-					<p><?php echo club_name_upper_html(); ?>,<br>
-						3rd Floor, State Youth Center, <br/>
-						Nrupathunga Road, Bengaluru - 560001.<br/>
-						Website: <a href="<?php echo yps_website_with_www_html(); ?>" target="_blank">www.ypsbengaluru.com</a><br />
-						Email: <a href="mailto:<?php echo contact_email_html(); ?>"><?php echo contact_email_html(); ?></a><br/>
-						Phone: +91-9513-<?php echo club_short_name_html(); ?>-BLR (+91-9513-977-257)
-					</p>
-					<p><?php echo club_short_name_html(); ?> President: Mr. Manju Vikas Sastry V, AFIP, sastry.vikas@gmail.com</p>
-					<p><?php echo club_short_name_html(); ?> Secretary: Ms. Prema Kakade, EFIAP, EFIP, cMoL, A.CPE, pmkakade@gmail.com</p>
+					<p>
+						<strong><?php echo club_name_html(); ?> <?php echo city_html(); ?></strong><br/>
+						<?php echo address_line1_html(); ?><br/>
+						<?php if (address_line2() !== "") { echo address_line2_html() . "<br/>"; } ?>
+						<?php echo city_html(); ?>, <?php echo state_html(); ?>,<br/>
+						<?php echo country_html(); ?> - <?php echo pincode_html(); ?>.<br/>
+						Email: <a href="mailto:<?php echo salon_email_html(); ?>"><?php echo salon_email_html(); ?></a><br/>
+						Phone: <?php echo host_phone_html(); ?>
+						<br><br>
+						<!-- <a href="<?php echo yps_website_without_www_html(); ?>" target="_blank"><i class="fa fa-globe"></i> <?php echo yps_website_link_label_html(); ?></a><br/>
+						<a href="<?php echo facebook_url_html(); ?>" target="_blank"><i class="fa fa-facebook-square"></i> <?php echo facebook_link_label_html(); ?></a><br/>
+						<a href="<?php echo membership_join_url_html(); ?>" target="_blank"><i class="fa fa-globe"></i> <?php echo membership_join_label_html(); ?></a> -->
+
+						<b><u><?php echo club_contact1_label_html(); ?></u></b>: <?php echo club_contact1_name_html(); ?> | <?php echo club_contact1_email_html(); ?><br><br>
+						<b><u><?php echo club_contact2_label_html(); ?></u></b>: <?php echo club_contact2_name_html(); ?> | <?php echo club_contact2_email_html(); ?><br><br>
+                    </p>
 					<h2 class="headline text-color">
 						<span class="border-color">Google Map</span>
 					</h2>
