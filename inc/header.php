@@ -11,28 +11,28 @@
 <!-- *** UPDATE THESE META TAGS for every Salon *** -->
 
 <!-- Meta Tags for Google+ -->
-<meta itemprop="name" content="<?php echo club_short_name_html(); ?> National Salon 2026">
-<meta itemprop="description" content="44th National Salon by <?php echo club_short_name_html(); ?>">
+<meta itemprop="name" content="<?php echo salon_title_html(); ?>">
+<meta itemprop="description" content="<?php echo salon_description_html(); ?>">
 <meta itemprop="image" content="<?php echo salon_logo_url_html(); ?>">
 
 <!-- Facebook Tags -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="<?php echo salon_website_url_html(); ?>">
-<meta property="og:title" content="<?php echo club_short_name_html(); ?> National Salon 2026">
-<meta property="og:description" content="44th National Salon by <?php echo club_short_name_html(); ?>">
+<meta property="og:title" content="<?php echo salon_title_html(); ?>">
+<meta property="og:description" content="<?php echo salon_description_html(); ?>">
 <meta property="og:image" content="<?php echo salon_logo_url_html(); ?>">
 <!-- <meta property="og:image_alt" content="https://salon.ypsbengaluru.in/img/IDS2026.png"> -->
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
-<meta property="og:site_name" content="<?php echo club_short_name_html(); ?> National Salon 2026">
+<meta property="og:site_name" content="<?php echo salon_title_html(); ?>">
 
 <!-- Twitter Tags -->
 <!-- Twitter Card data -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@ypsbengaluru">
-<meta name="twitter:title" content="<?php echo club_short_name_html(); ?> National Salon 2026">
-<meta name="twitter:description" content="44th National Salon by <?php echo club_short_name_html(); ?>">
+<meta name="twitter:title" content="<?php echo salon_title_html(); ?>">
+<meta name="twitter:description" content="<?php echo salon_description_html(); ?>">
 <meta name="twitter:creator" content="@ypsbengaluru">
 <meta name="twitter:image" content="<?php echo salon_logo_url_html(); ?>">
 

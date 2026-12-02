@@ -19,6 +19,8 @@ if (!function_exists("club_config")) {
 			"membership_join_label",
 			"salon_website_url",
 			"salon_logo_url",
+			"salon_title",
+			"salon_description",
 			"contact_email",
 			"salon_email",
 			"contest_email",
@@ -258,6 +260,28 @@ if (!function_exists("club_config")) {
 
 	function salon_logo_url_html() {
 		return htmlspecialchars(salon_logo_url(), ENT_QUOTES, "UTF-8");
+	}
+
+	function salon_title() {
+		$title = club_config("salon_title");
+		if ($title === "")
+			$title = club_short_name() . " National Salon 2026";
+		return $title;
+	}
+
+	function salon_title_html() {
+		return htmlspecialchars(salon_title(), ENT_QUOTES, "UTF-8");
+	}
+
+	function salon_description() {
+		$desc = club_config("salon_description");
+		if ($desc === "")
+			$desc = "44th National Salon by " . club_short_name();
+		return $desc;
+	}
+
+	function salon_description_html() {
+		return htmlspecialchars(salon_description(), ENT_QUOTES, "UTF-8");
 	}
 
 	function club_footer_about_default() {

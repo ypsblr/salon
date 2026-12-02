@@ -230,6 +230,24 @@ $config = club_config();
 								<p class="text-muted small">Share image for social meta tags (<code>og:image</code>, etc.). Leave blank to use Salon Website URL plus <code>/img/44NS2026.png</code>.</p>
 							</div>
 						</div>
+						<div class="row form-group">
+							<div class="col-sm-8">
+								<label for="salon_title">Title</label>
+								<input type="text" class="form-control" name="salon_title" id="salon_title"
+									value="<?php echo salon_title_html(); ?>"
+									placeholder="YPS National Salon 2026">
+								<p class="text-muted small">Used for <code>og:title</code>, <code>og:site_name</code>, Twitter title, and related meta tags in the page header.</p>
+							</div>
+						</div>
+						<div class="row form-group">
+							<div class="col-sm-8">
+								<label for="salon_description">Description</label>
+								<input type="text" class="form-control" name="salon_description" id="salon_description"
+									value="<?php echo salon_description_html(); ?>"
+									placeholder="44th National Salon by YPS">
+								<p class="text-muted small">Used for <code>og:description</code>, Twitter description, and related meta tags in the page header.</p>
+							</div>
+						</div>
 					</div>
 				</div>
 
