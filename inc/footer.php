@@ -52,9 +52,11 @@ color:#fff !important;
         <!-- Copyrights -->
         <div class="row">
 			<div class="col-sm-12">
-				<p>
+            <p>
                 &copy; YPS 2016. <a href="term_condition.php" target="_blank" class="white">Terms &amp; Conditions</a>
-                | Design &amp; Developed by YPS Bangalore in consultation with <a href="http://www.imcanny.com/"  target="_blank" class="white">www.imcanny.com</a>			</div>
+                | Design &amp; Developed by YPS Bangalore in consultation with <a href="http://www.imcanny.com/"  target="_blank" class="white">www.imcanny.com</a>
+			</p>
+			</div>
         </div>
 	</div>
 </footer> <!-- Style Toggle -->
