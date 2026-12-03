@@ -61,6 +61,7 @@
 					<li class="list-group-item"><a href="<?php echo yps_website_with_www_html(); ?>/membership-join/" target="_blank">Join <?php echo club_short_name_html(); ?></a></li>
 				</ul>
 			</div>
+            <?php if (!$ypsSalon) { ?>
 			<div class="col-sm-4">
 				<p><big><b>Video Guide for All</b></big></p>
 				<a data-toggle="modal" data-target="#video-non-member" href="#">
@@ -114,6 +115,7 @@
 					</div>
 				</div>
 			</div>
+            <?php } ?>
 		</div>
 		<!-- Chairman & Secretary -->
 		<div class="row">

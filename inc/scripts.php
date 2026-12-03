@@ -605,6 +605,7 @@ function tz_offest($tz) {
 		$(document).ready(function() {
 			$("input[name='login_login_id']").hide();
 			$("input[name='check_it']").attr("placeholder", "Email (or <?php echo club_short_name_html(); ?> Member ID)");
+			$("#login_form").find("input[name='check_it']").attr("placeholder", <?= json_encode(!empty($ypsSalon) ? "Email (or " . club_short_name() . " Member ID)" : "Email") ?>);
 			$("#reset_form").find("input[name='check_it']").attr("placeholder", "Email");
 		});
 	</script>
@@ -631,7 +632,7 @@ function tz_offest($tz) {
 
 			// Validate
 			if (! (data.login_id && data.login_id.trim() != "")) {
-				$("#login_err_msg").html("Enter Email (or <?php echo club_short_name_html(); ?> Member Id)");
+				$("#login_err_msg").html(<?= json_encode(!empty($ypsSalon) ? "Enter Email (or " . club_short_name() . " Member Id)" : "Enter Email") ?>);
 				return;
 			}
 			if (! data.login_password) {

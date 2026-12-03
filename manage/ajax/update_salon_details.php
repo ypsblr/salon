@@ -47,6 +47,7 @@ if ( isset($_SESSION['admin_id']) && isset($_REQUEST['yearmonth']) && isset($_RE
 	$is_salon = isset($_REQUEST['is_salon']) ? "1" : "0";
 	$is_international = isset($_REQUEST['is_international']) ? "1" : "0";
 	$is_no_to_past_acceptance = isset($_REQUEST['is_no_to_past_acceptance']) ? "1" : "0";
+	$is_yps_salon = isset($_REQUEST['is_yps_salon']) ? "1" : "0";
 	$registration_start_date = null_safe_date($_REQUEST['registration_start_date']);
 	$registration_last_date = null_safe_date($_REQUEST['registration_last_date']);
 	$submission_timezone = $_REQUEST['submission_timezone'];
@@ -77,6 +78,7 @@ if ( isset($_SESSION['admin_id']) && isset($_REQUEST['yearmonth']) && isset($_RE
 	$sql .= "     , is_salon = '$is_salon' ";
 	$sql .= "     , is_international = '$is_international' ";
 	$sql .= "     , is_no_to_past_acceptance = '$is_no_to_past_acceptance' ";
+	$sql .= "     , is_yps_salon = '$is_yps_salon' ";
 	$sql .= "     , registration_start_date = $registration_start_date ";		// null_safe_date adds quotes for non NULL date values
 	$sql .= "     , registration_last_date = $registration_last_date ";
 	$sql .= "     , submission_timezone = '$submission_timezone' ";

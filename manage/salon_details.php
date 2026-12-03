@@ -33,7 +33,7 @@ if ( isset($_SESSION['admin_id']) ) {
 	// Initialize Empty Salon
 	$salon = array(
 			"yearmonth" => "", "contest_name" => "", "contest_edition" => "",
-			"is_salon" => "0", "is_international" => "0", "is_no_to_past_acceptance" => "0",
+			"is_salon" => "0", "is_international" => "0", "is_no_to_past_acceptance" => "0", "is_yps_salon" => "0",
 			"registration_start_date" => NULL, "registration_last_date" => NULL, "submission_timezone" => "", "submission_timezone_name" => "",
 			"contest_description_blob" => "contest_description.htm", "terms_conditions_blob" => "terms_conditions.htm",
 			"contest_announcement_blob" => "contest_announcement.htm",
@@ -173,7 +173,7 @@ if ( isset($_SESSION['admin_id']) ) {
 
 				<!-- Some switches -->
 				<div class="row form-group">
-					<div class="col-sm-4">
+					<div class="col-sm-3">
 						<label>Is this a Salon ?</label>
 						<div class="input-group">
 							<span class="input-group-addon">
@@ -182,7 +182,7 @@ if ( isset($_SESSION['admin_id']) ) {
 							<input type="text" class="form-control" readonly value="This is a Salon" >
 						</div>
 					</div>
-					<div class="col-sm-4">
+					<div class="col-sm-3">
 						<label>Is this International Salon ?</label>
 						<div class="input-group">
 							<span class="input-group-addon">
@@ -191,13 +191,22 @@ if ( isset($_SESSION['admin_id']) ) {
 							<input type="text" class="form-control" readonly value="International Salon" >
 						</div>
 					</div>
-					<div class="col-sm-4">
+					<div class="col-sm-3">
 						<label>Are images accepted in the past not allowed?</label>
 						<div class="input-group">
 							<span class="input-group-addon">
 								<input type="checkbox" name="is_no_to_past_acceptance" id="is_no_to_past_acceptance" value="1" <?= $salon['is_no_to_past_acceptance'] == "0" ? "" : "checked";?> >
 							</span>
 							<input type="text" class="form-control" readonly value="No past acceptances" >
+						</div>
+					</div>
+					<div class="col-sm-3">
+						<label>Is it a YPS Salon?</label>
+						<div class="input-group">
+							<span class="input-group-addon">
+								<input type="checkbox" name="is_yps_salon" id="is_yps_salon" value="1" <?= $salon['is_yps_salon'] == "0" ? "" : "checked";?> >
+							</span>
+							<input type="text" class="form-control" readonly value="YPS Salon" >
 						</div>
 					</div>
 				</div>

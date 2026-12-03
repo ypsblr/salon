@@ -21,7 +21,11 @@ include_once(__DIR__ . "/../inc/club.php");
 				<div class="row">
 					<div class="col-sm-12 col-md-12 col-lg-12">
 						<div class="form-group">
-							<label for="login_id">Email (<small>or <?php echo club_short_name_html(); ?> Member ID for <?php echo club_short_name_html(); ?> Members</small>) *</label>
+                            <?php if ($ypsSalon) { ?>
+							    <label for="login_id">Email (<small>or <?php echo club_short_name_html(); ?> Member ID for <?php echo club_short_name_html(); ?> Members</small>) *</label>
+                            <?php } else { ?>
+                                <label for="login_id">Email *</label>
+                            <?php } ?>
 							<input type="text" name="login_login_id" class="form-control" placeholder="Email or <?php echo club_short_name_html(); ?>-MEMBER-ID"  value="nosuch@email.com">
 							<input type="text" name="check_it" class="form-control" autocomplete="off" required>
 						</div>
@@ -49,8 +53,13 @@ include_once(__DIR__ . "/../inc/club.php");
 				<div class="row">
 					<div class="col-sm-12 col-md-12 col-lg-12">
 						<div class="form-group">
-							<p>To Sign up, enter your Email ID (or <?php echo club_short_name_html(); ?> Member ID for <?php echo club_short_name_html(); ?> Members) and click on the [Register as new User] button.</p>
-							<label for="login_id">Email (<small>or <?php echo club_short_name_html(); ?> Member ID for <?php echo club_short_name_html(); ?> Members</small>) *</label>
+                            <?php if ($ypsSalon) { ?>
+                                <p>To Sign up, enter your Email ID (or <?php echo club_short_name_html(); ?> Member ID for <?php echo club_short_name_html(); ?> Members) and click on the [Register as new User] button.</p>
+                                <label for="login_id">Email (<small>or <?php echo club_short_name_html(); ?> Member ID for <?php echo club_short_name_html(); ?> Members</small>) *</label>
+                            <?php } else { ?>
+                                <p>To Sign up, enter your Email Id, Phone Number and click on the [Register as new User] button.</p>
+                                <label for="login_id">Email *</label>
+                            <?php } ?>
 							<input type="text" name="login_login_id" class="form-control" placeholder="Email or <?php echo club_short_name_html(); ?>-MEMBER-ID"  value="nosuch@email.com" >
 							<input type="text" name="check_it" class="form-control" autocomplete="off" required>
 						</div>
@@ -77,10 +86,12 @@ include_once(__DIR__ . "/../inc/club.php");
 			<form role="form" method="post" action="#" id="reset_form" style="width:100%">
 				<div class="row">
 					<div class="col-sm-12 col-md-12 col-lg-12">
+                    <?php if ($ypsSalon) { ?>
 						<p>
 							NOTE: <?php echo club_short_name_html(); ?> Members should click on this <a href="<?php echo yps_website_with_www_html(); ?>/membership-login/password-reset/" target="_blank"><?php echo club_short_name_html(); ?> Password Reset Link</a> to reset password.
 						</p>
-						<div class="form-group">
+                    <?php } ?>
+                        <div class="form-group">
 							<label for="login_id">Email *</label>
 							<input type="text" name="login_login_id" class="form-control" placeholder="Email" value="nosuch@email.com" required>
 							<input type="text" name="check_it" class="form-control" autocomplete="off" required>
