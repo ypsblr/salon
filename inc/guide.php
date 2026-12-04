@@ -61,17 +61,18 @@
 					<li class="list-group-item"><a href="<?php echo yps_website_with_www_html(); ?>/membership-join/" target="_blank">Join <?php echo club_short_name_html(); ?></a></li>
 				</ul>
 			</div>
-            <?php if ($ypsSalon) { ?>
 			<div class="col-sm-4">
 				<p><big><b>Video Guide for All</b></big></p>
 				<a data-toggle="modal" data-target="#video-non-member" href="#">
 					<img src="/video/video_non_member.gif" style="max-width: 100%;">
 				</a>
 				<hr>
-				<p><big><b>Video Guide for <?php echo club_short_name_html(); ?> Members</b></big></p>
-				<a data-toggle="modal" data-target="#video-member" href="#">
-					<img src="/video/video_member.gif" style="max-width: 100%;">
-				</a>
+                <?php if ($ypsSalon) { ?>
+                    <p><big><b>Video Guide for <?php echo club_short_name_html(); ?> Members</b></big></p>
+                    <a data-toggle="modal" data-target="#video-member" href="#">
+                        <img src="/video/video_member.gif" style="max-width: 100%;">
+                    </a>
+                <?php } ?>
 				<!-- How-to Video - Members -->
 				<div class="modal" id="video-member" tabindex="-1" role="dialog" aria-labelledby="video-header-label">
 					<div class="modal-dialog modal-lg" role="document">
@@ -115,7 +116,6 @@
 					</div>
 				</div>
 			</div>
-            <?php } ?>
 		</div>
 		<!-- Chairman & Secretary -->
 		<div class="row">

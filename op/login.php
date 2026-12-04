@@ -4,6 +4,9 @@ session_save_path(__DIR__ . "/../inc/session");
 session_start();
 include_once("../inc/connect.php");
 include_once("../inc/lib.php");
+if (!defined("DATE_FORMAT"))
+	define("DATE_FORMAT", "D, M j, Y");
+include_once(__DIR__ . "/../inc/get_contest.php");
 include_once('../inc/simple_html_dom.php');
 
 // CryptoJs
@@ -121,7 +124,7 @@ function get_profile_id($email) {
 }
 
 function sync_yps_login_id($is_yps_member, $yps_user, $profile) {
-	global $DBCON;
+	global $DBCON, $ypsSalon;
 	$profile_id = $profile['profile_id'];
 	$yps_login_id = $yps_user['yps_login_id'];
 
@@ -153,7 +156,10 @@ function sync_yps_login_id($is_yps_member, $yps_user, $profile) {
 			$replace_text = array($profile['profile_name'], $profile['email'], $new_password, $url);
 			$text = array('{{NAME}}', '{{EMAIL}}', '{{PASSWORD}}', '{{URL}}');
 			send_salon_email($profile['email'], club_short_name() . " Membership status and password have been reset", 'password_reset', $text, $replace_text);
-			handle_error("Your " . club_short_name() . " membership is no more valid. Hence a temporary password has been generated and sent to your email. Please wait for the email and login using this password.", __FILE__, __LINE__);
+			if ($ypsSalon)
+				handle_error("Your " . club_short_name() . " membership is no more valid. Hence a temporary password has been generated and sent to your email. Please wait for the email and login using this password.", __FILE__, __LINE__);
+			else
+				handle_error("Your password has been reset and a temporary password has been generated and sent to your email. Please wait for the email and login using this password.", __FILE__, __LINE__);
 		}
 	}
 }
