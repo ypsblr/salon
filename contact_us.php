@@ -8,14 +8,8 @@ include_once("inc/lib.php");
 <head>
 <?php include_once("inc/header.php"); ?>
 <!-- Google reCaptcha -->
-<script src='https://www.google.com/recaptcha/api.js'></script>
-
-<script type='text/javascript'>
-function refreshCaptcha(){
-	var img = document.images['captchaimg'];
-	img.src = img.src.substring(0,img.src.lastIndexOf("?"))+"?rand="+Math.random()*1000;
-}
-</script>
+<!-- <script src='https://www.google.com/recaptcha/api.js'></script> -->
+<script src="https://www.google.com/recaptcha/enterprise.js"></script>
 
 </head>
 
@@ -95,7 +89,8 @@ function refreshCaptcha(){
 							<div class="row">
 								<div class="col-lg-2 col-md-2 col-sm-2"></div>
 								<div class="col-lg-6 col-md-6 col-sm-6">
-									<div class="g-recaptcha" data-sitekey="6LfpiFQUAAAAALdj6b1ZSgKJjh7LQkxXo_Xs2KNu"></div>
+									<!-- <div class="g-recaptcha" data-sitekey="6LfpiFQUAAAAALdj6b1ZSgKJjh7LQkxXo_Xs2KNu"></div> -->
+                                    <div class="g-recaptcha" data-sitekey="6LfoEz8uAAAAAFlDd-17AC3YcWZ0UcdLtrQ_jE17" data-action="LOGIN"></div>
 								</div>
 								<div class="col-lg-4 col-md-4 col-sm-4">
 									<button type="submit" class="btn btn-color btn-lg pull-right" name="btn_send">Contact Us</button>

@@ -52,7 +52,8 @@ $resArray = array();
 if(isset($_POST['btn_send'])) {
 	// Verify Google reCaptcha code for spam protection
 	if (strpos($_SERVER['HTTP_HOST'], "localhost") == false) {
-		if ( ! (isset($_POST['g-recaptcha-response']) && $_POST['g-recaptcha-response'] != "" && verify_recaptcha($_POST['g-recaptcha-response']) == "") ) {
+		$contact_recaptcha_secret = "6LfoEz8uAAAAAHA_ZslVImS5o_3fmBwwLTw7B8iq";
+		if ( ! (isset($_POST['g-recaptcha-response']) && $_POST['g-recaptcha-response'] != "" && verify_recaptcha($_POST['g-recaptcha-response'], $contact_recaptcha_secret) == "") ) {
 			handle_error("Click on I am not Robot before submitting !", __FILE__, __LINE__);
 		}
 	}

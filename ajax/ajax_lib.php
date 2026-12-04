@@ -318,8 +318,8 @@ function sql_error($sql, $errmsg, $phpfile, $phpline) {
 //
 // Verify authenticity using Google recaptcha
 //
-function verify_recaptcha($user_token) {
-	$yps_secret = "6LfpiFQUAAAAANvKz1nrcTHOGLJ8Bymz4QOKLKRQ";
+function verify_recaptcha($user_token, $secret = "") {
+	$yps_secret = ($secret !== "") ? $secret : "6LfpiFQUAAAAANvKz1nrcTHOGLJ8Bymz4QOKLKRQ";
 
 	// Invoke YPS Authentication Service
 	$ch = curl_init();
