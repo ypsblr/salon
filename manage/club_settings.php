@@ -210,6 +210,21 @@ $config = club_config();
 				</div>
 
 				<div class="hpanel">
+					<div class="panel-heading"><h4>Registration</h4></div>
+					<div class="panel-body">
+						<div class="row form-group">
+							<div class="col-sm-6">
+								<label for="fp_number_label">FP Number label</label>
+								<input type="text" class="form-control" name="fp_number_label" id="fp_number_label"
+									value="<?php echo fp_number_label_html(); ?>"
+									placeholder="FP Number">
+								<p class="text-muted small">Label for the profile-number field on signup, profile update, and the member page. Leave blank to use “FP Number”.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="hpanel">
 					<div class="panel-heading"><h4>Salon</h4></div>
 					<div class="panel-body">
 						<div class="row form-group">

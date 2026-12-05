@@ -40,6 +40,7 @@ if (!function_exists("club_config")) {
 			"pincode",
 			"footer_about",
 			"home_about_host",
+			"fp_number_label",
 		);
 	}
 
@@ -116,6 +117,17 @@ if (!function_exists("club_config")) {
 
 	function club_estd_date_html() {
 		return htmlspecialchars(club_estd_date(), ENT_QUOTES, "UTF-8");
+	}
+
+	function fp_number_label() {
+		$label = club_config("fp_number_label");
+		if ($label === "")
+			$label = "FP Number";
+		return $label;
+	}
+
+	function fp_number_label_html() {
+		return htmlspecialchars(fp_number_label(), ENT_QUOTES, "UTF-8");
 	}
 
 	/** Years since establishment (DateInterval from estd date to today). */

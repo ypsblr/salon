@@ -59,15 +59,7 @@ $campaign_media_list = ["cm_email" => "Email", "cm_website" => "Website", "cm_fr
 <?php include_once("inc/header.php"); ?>
 
 <!-- Google reCaptcha -->
-<script src='https://www.google.com/recaptcha/api.js?onload=onLoadGoogleRecaptcha&render=explicit' async defer></script>
-<script type='text/javascript'>
-    function onLoadGoogleRecaptcha() {
-        $("#captcha_method").val("google");
-        grecaptcha.render("googleRecaptcha", { "sitekey" : "6LfpiFQUAAAAALdj6b1ZSgKJjh7LQkxXo_Xs2KNu" });
-        $("#googleRecaptcha").show();
-        $("#phpCaptcha").hide();
-    }
-</script>
+<script src="https://www.google.com/recaptcha/enterprise.js"></script>
 
 <!-- PHP Captcha as alternative if Google reCaptcha is not available -->
 <script type='text/javascript'>
@@ -188,8 +180,8 @@ $campaign_media_list = ["cm_email" => "Email", "cm_website" => "Website", "cm_fr
 										<div class="form-group">
 											<div class="row">
 												<div class="col-sm-6">
-													<label  for="family">FP Number</label>
-													<input type="text" name="fp_number" class="form-control" id="fp_number" placeholder="FIAP Profile Number"
+													<label for="fp_number"><?php echo fp_number_label_html(); ?></label>
+													<input type="text" name="fp_number" class="form-control" id="fp_number" placeholder="<?php echo fp_number_label_html(); ?>"
 															value="<?=$profile['fp_number'];?>" <?php echo ($profile['fp_number'] != "") ? "readonly" : "";?> >
 												</div>
 												
@@ -520,16 +512,14 @@ $campaign_media_list = ["cm_email" => "Email", "cm_website" => "Website", "cm_fr
 								</div>
 							</div>
 
-                            <!-- Set Default Validation Method of Captcha Validation to PHP Captcha. Will be changed to google on load -->
-                            <input type="hidden" name="captcha_method" id="captcha_method" value="php" />
+                            <input type="hidden" name="captcha_method" id="captcha_method" value="google" />
 
                             <div class="form-group">
 								<div class="row">
 									<div class="col-sm-3"></div>
 									<div class="col-lg-6 col-md-6 col-sm-6">
-<!--										<div class="g-recaptcha" id="googleRepatcha" data-sitekey="6LfpiFQUAAAAALdj6b1ZSgKJjh7LQkxXo_Xs2KNu"></div>-->
-										<div class="g-recaptcha" id="googleRecaptcha" stle="display: none;"></div>
-                                        <div id="phpCaptcha" class="row">
+										<div class="g-recaptcha" data-sitekey="6LfoEz8uAAAAAFlDd-17AC3YcWZ0UcdLtrQ_jE17" data-action="LOGIN"></div>
+                                        <div id="phpCaptcha" class="row" style="display: none;">
                                             <div class="col-sm-4">
                                                 <label for="email">Validation code:</label><br>
                                                 <img src="inc/captcha/captcha.php?rand=<?php echo rand();?>" id='captchaimg'>

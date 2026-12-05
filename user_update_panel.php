@@ -127,8 +127,8 @@ if(isset($_SESSION['USER_ID'])) {
 								<div class="form-group">
 									<div class="row">
 										<div class="col-sm-6">
-											<label  for="family">FP Number</label>
-											<input type="text" name="fp_number" class="form-control" id="fp_number" placeholder="FIAP Profile Number" value="<?php echo $tr_user['fp_number'];?>" >
+											<label for="fp_number"><?php echo fp_number_label_html(); ?></label>
+											<input type="text" name="fp_number" class="form-control" id="fp_number" placeholder="<?php echo fp_number_label_html(); ?>" value="<?php echo $tr_user['fp_number'];?>" >
 										</div>
 									</div>
 								</div>

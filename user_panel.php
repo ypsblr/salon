@@ -110,7 +110,7 @@ display: none
 										<?php user_print_address($tr_user);?>
 									</div>
 								</td>
-								<td><b>FP Number:</b> <?=$tr_user['fp_number'];?></td>
+								<td><b><?php echo fp_number_label_html(); ?>:</b> <?=$tr_user['fp_number'];?></td>
 							</tr>
 							<tr>
 								<td><i class="fa fa-facebook"></i> <?= $tr_user['facebook_account'];?></td>
