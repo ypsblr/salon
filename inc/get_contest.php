@@ -26,7 +26,7 @@ $row = mysqli_fetch_array($query);
 
 $contestEdition = $row["contest_edition"];
 $contestName = $row["contest_name"];
-$ypsSalon = ($row["is_yps_salon"] == 1);
+$ypsSalon = (isset($row["is_yps_salon"]) && (int) $row["is_yps_salon"] === 1) ? 1 : 0;
 
 $contestIsSalon = ($row["is_salon"] == 1);
 $contestIsInternational = ($row["is_international"] == 1);
