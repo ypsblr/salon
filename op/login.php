@@ -156,7 +156,6 @@ function sync_yps_login_id($is_yps_member, $yps_user, $profile) {
 			$replace_text = array($profile['profile_name'], $profile['email'], $new_password, $url);
 			$text = array('{{NAME}}', '{{EMAIL}}', '{{PASSWORD}}', '{{URL}}');
 			send_salon_email($profile['email'], club_short_name() . " Membership status and password have been reset", 'password_reset', $text, $replace_text);
-			echo '<script>console.log("ypsSalon", ' . json_encode($ypsSalon) . '); alert("ypsSalon = " + ' . json_encode($ypsSalon) . ');</script>';
 			if ($ypsSalon)
 				handle_error("Your " . club_short_name() . " membership is no more valid. Hence a temporary password has been generated and sent to your email. Please wait for the email and login using this password.", __FILE__, __LINE__);
 			else
@@ -296,7 +295,10 @@ if(isset($param['login_reset_password'])) {
 	$replace_text = array($row['profile_name'], $row['email'], $new_password, $url);
 	$text = array('{{NAME}}', '{{EMAIL}}', '{{PASSWORD}}', '{{URL}}');
 	send_salon_email($row['email'], "Your request completed", 'password_reset', $text, $replace_text);
-	handle_error("Your " . club_short_name() . " membership is no more valid. Hence a temporary password has been generated and sent to your email. Please wait for the email and login using this password.", __FILE__, __LINE__);
+	if ($ypsSalon)
+		handle_error("Your " . club_short_name() . " membership is no more valid. Hence a temporary password has been generated and sent to your email. Please wait for the email and login using this password.", __FILE__, __LINE__);
+	else
+		handle_error("Your password has been reset and a temporary password has been generated and sent to your email. Please wait for the email and login using this password.", __FILE__, __LINE__);
 
 	// Destroy any saved cookies
 	delete_session_variables();

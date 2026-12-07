@@ -287,7 +287,6 @@ if(isset($param['login_check']) && (! empty($param['login_id'])) && (! empty($pa
 		$replace_text = array($profile['profile_name'], $profile['email'], $new_password, $url);
 		$text = array('{{NAME}}', '{{EMAIL}}', '{{PASSWORD}}', '{{URL}}');
 		send_salon_email($profile['email'], club_short_name() . " Membership status and password have been reset", 'password_reset', $text, $replace_text);
-        echo '<script>console.log("ypsSalon", ' . json_encode($ypsSalon) . '); alert("ypsSalon = " + ' . json_encode($ypsSalon) . ');</script>';
         if ($ypsSalon)
     		handle_error("Your " . club_short_name() . " membership is no more valid. Hence a temporary password has been generated and sent to your email. Please wait for the email and login using this password.", __FILE__, __LINE__);
         else 
