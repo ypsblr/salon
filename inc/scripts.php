@@ -604,8 +604,8 @@ function tz_offest($tz) {
 	<script>
 		$(document).ready(function() {
 			$("input[name='login_login_id']").hide();
-			$("input[name='check_it']").attr("placeholder", "Email (or <?php echo club_short_name_html(); ?> Member ID)");
 			$("#login_form").find("input[name='check_it']").attr("placeholder", <?= json_encode(!empty($ypsSalon) ? "Email (or " . club_short_name() . " Member ID)" : "Email") ?>);
+			$("#signup_form").find("input[name='check_it']").attr("placeholder", <?= json_encode(!empty($ypsSalon) ? "Email or " . club_short_name() . "-MEMBER-ID" : "Email") ?>);
 			$("#reset_form").find("input[name='check_it']").attr("placeholder", "Email");
 		});
 	</script>

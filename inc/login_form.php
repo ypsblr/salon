@@ -53,14 +53,21 @@ include_once(__DIR__ . "/../inc/club.php");
 				<div class="row">
 					<div class="col-sm-12 col-md-12 col-lg-12">
 						<div class="form-group">
-                            <?php if ($ypsSalon) { ?>
-                                <p>To Sign up, enter your Email ID (or <?php echo club_short_name_html(); ?> Member ID for <?php echo club_short_name_html(); ?> Members) and click on the [Register as new User] button.</p>
-                                <label for="login_id">Email (<small>or <?php echo club_short_name_html(); ?> Member ID for <?php echo club_short_name_html(); ?> Members</small>) *</label>
-                            <?php } else { ?>
-                                <p>To Sign up, enter your Email Id, Phone Number and click on the [Register as new User] button.</p>
-                                <label for="login_id">Email *</label>
-                            <?php } ?>
-							<input type="text" name="login_login_id" class="form-control" placeholder="Email or <?php echo club_short_name_html(); ?>-MEMBER-ID"  value="nosuch@email.com" >
+							<?php
+								$club = club_short_name_html();
+								if ($ypsSalon) {
+									$signup_note = "To Sign up, enter your Email ID (or {$club} Member ID for {$club} Members) and click on the [Register as new User] button.";
+									$signup_label = "Email (<small>or {$club} Member ID for {$club} Members</small>) *";
+									$signup_placeholder = "Email or {$club}-MEMBER-ID";
+								} else {
+									$signup_note = "To Sign up, enter your Email Id, Phone Number and click on the [Register as new User] button.";
+									$signup_label = "Email *";
+									$signup_placeholder = "Email";
+								}
+							?>
+							<p><?php echo $signup_note; ?></p>
+							<label for="login_id"><?php echo $signup_label; ?></label>
+							<input type="text" name="login_login_id" class="form-control" placeholder="<?php echo $signup_placeholder; ?>" value="nosuch@email.com">
 							<input type="text" name="check_it" class="form-control" autocomplete="off" required>
 						</div>
 					</div>
