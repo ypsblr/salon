@@ -57,7 +57,7 @@ color:#fff !important;
 				<p class="white" style="margin-bottom: 0;">
 					<!-- &copy; <?php echo club_short_name_html(); ?> <?php echo date('Y'); ?>. <a href="term_condition.php" target="_blank" class="white">Terms &amp; Conditions</a>
 					| Designed &amp; Developed by <?php echo club_short_name_html(); ?> <?php echo city_html(); ?> in consultation with <a href="http://www.imcanny.com/" target="_blank" class="white">www.imcanny.com</a> -->
-                    &copy; YPS 2026. Terms & Conditions | Design & Developed by Youth Photographic Society
+                    &copy; YPS 2026. Terms & Conditions | Designed & Developed by Youth Photographic Society
                 </p>
 			</div>
         </div>
