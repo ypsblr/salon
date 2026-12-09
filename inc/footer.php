@@ -20,7 +20,8 @@ color:#fff !important;
 					<p>
 						<b><u><?php echo club_contact1_label_html(); ?></u></b>: <?php echo club_contact1_name_html(); ?> | <?php echo club_contact1_email_html(); ?><br>
 						<b><u><?php echo club_contact2_label_html(); ?></u></b>: <?php echo club_contact2_name_html(); ?> | <?php echo club_contact2_email_html(); ?><br><br>
-						<strong><?php echo club_name_html(); ?> Bengaluru</strong><br/>
+						<!-- <strong><?php echo club_name_html(); ?> Bengaluru</strong><br/> -->
+						<strong><?php echo club_name_html(); ?></strong><br/>
 						<?php echo address_line1_html(); ?><br/>
 						<?php if (address_line2() !== "") { echo address_line2_html() . "<br/>"; } ?>
 						<?php echo city_html(); ?>, <?php echo state_html(); ?>,<br/>
@@ -54,9 +55,10 @@ color:#fff !important;
         <div class="row footer-copyright">
 			<div class="col-sm-12">
 				<p class="white" style="margin-bottom: 0;">
-					&copy; <?php echo club_short_name_html(); ?> <?php echo date('Y'); ?>. <a href="term_condition.php" target="_blank" class="white">Terms &amp; Conditions</a>
-					| Design &amp; Developed by <?php echo club_short_name_html(); ?> <?php echo city_html(); ?> in consultation with <a href="http://www.imcanny.com/" target="_blank" class="white">www.imcanny.com</a>
-				</p>
+					<!-- &copy; <?php echo club_short_name_html(); ?> <?php echo date('Y'); ?>. <a href="term_condition.php" target="_blank" class="white">Terms &amp; Conditions</a>
+					| Design &amp; Developed by <?php echo club_short_name_html(); ?> <?php echo city_html(); ?> in consultation with <a href="http://www.imcanny.com/" target="_blank" class="white">www.imcanny.com</a> -->
+                    &copy; YPS 2016. Terms & Conditions | Design & Developed by Youth Photographic Society
+                </p>
 			</div>
         </div>
 	</div>

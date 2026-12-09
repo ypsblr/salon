@@ -105,7 +105,8 @@ include_once("inc/lib.php");
 						<span class="border-color">Our Address</span>
 					</h2>
 					<p>
-						<strong><?php echo club_name_html(); ?> <?php echo city_html(); ?></strong><br/>
+						<strong><?php echo club_name_html(); ?></strong><br/>
+						<!-- <strong><?php echo club_name_html(); ?> <?php echo city_html(); ?></strong><br/> -->
 						<?php echo address_line1_html(); ?><br/>
 						<?php if (address_line2() !== "") { echo address_line2_html() . "<br/>"; } ?>
 						<?php echo city_html(); ?>, <?php echo state_html(); ?>,<br/>

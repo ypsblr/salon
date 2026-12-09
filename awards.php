@@ -63,14 +63,20 @@ include_once("inc/session.php");
 					</div>
 					<!--<div class="divider"></div>-->
 
+					<?php
+					$entry_count = awards_contest_level_count('entry');
+					if ($entry_count > 0) {
+					?>
 					<!-- ENTRY AWARDS -->
 					<div class="row">
 						<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
 							<h3 class="text text-info headline">Individual Awards</h3>
-							<!-- Generate List of Individual Awards -->
 							<?php awards_contest_level_list('entry');?>
 						</div>
 					</div>
+					<?php
+					}
+					?>
 					<!--<div class="divider"></div>-->
 
                     <?php
@@ -90,15 +96,21 @@ include_once("inc/session.php");
                     }
                     ?>
 
+					<?php
+					$club_count = awards_contest_level_count('club');
+					if ($club_count > 0) {
+					?>
 					<!-- CLUB AWARDS -->
 					<div class="row">
 						<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
 							<h3 class="text text-info headline">Club Awards</h3>
-							<!-- Generate List of Individual Awards -->
 							<?php awards_contest_level_list('club');?>
 						</div>
 					</div>
-					
+					<?php
+					}
+					?>
+
 					<br>
 
 					<!--<h2 class="headline text-color">-->

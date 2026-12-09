@@ -118,7 +118,7 @@ include_once(__DIR__ . "/../inc/club.php");
 	</div>
 	<p id="login_err_msg" class="text-danger"></p>
 	<hr>
-	<p class="text-color"><a href="<?php echo yps_website_with_www_html(); ?>/membership-join/" target="_blank">Become a <?php echo club_short_name_html(); ?> Member</a></p>
+    <a href="<?php echo membership_join_url_html(); ?>" target="_blank" class="white"><i class="fa fa-globe"></i> <?php echo membership_join_label_html(); ?></a>
 	<!-- Form that will be used to submit data -->
 	<form id="submission_form" name="submission_form" action="op/login.php" method="post">
 		<input type="hidden" name="ypsd" id="ypsd" value="" >
