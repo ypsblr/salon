@@ -28,6 +28,11 @@ $contestEdition = $row["contest_edition"];
 $contestName = $row["contest_name"];
 $ypsSalon = (isset($row["is_yps_salon"]) && (int) $row["is_yps_salon"] === 1) ? 1 : 0;
 
+$sql = "SELECT COUNT(*) AS salon_count FROM contest";
+$count_query = mysqli_query($DBCON, $sql) or sql_error($sql, mysqli_error($DBCON), __FILE__, __LINE__);
+$count_row = mysqli_fetch_array($count_query);
+$salonCount = (int) $count_row['salon_count'];
+
 $contestIsSalon = ($row["is_salon"] == 1);
 $contestIsInternational = ($row["is_international"] == 1);
 $contestIsNoToPastAcceptance = ($row["is_no_to_past_acceptance"] == 1);

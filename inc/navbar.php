@@ -79,22 +79,24 @@ $row = mysqli_fetch_array($query);
 				}
 
 			?>
-				<li class="dropdown">
-					<a href="#" class="dropdown-toggle bg-hover-color" data-toggle="dropdown">Recent Salons<b class="caret"></b></a>
-					<ul class="dropdown-menu">
-					<?php
-						$sql = "SELECT yearmonth, contest_name FROM contest WHERE results_ready > 0 ORDER BY yearmonth DESC";
-						$nbq = mysqli_query($DBCON, $sql);
-						while ($nbr = mysqli_fetch_array($nbq)) {
-					?>
-						<li><a href="salon.php?id=<?=$nbr['yearmonth'];?>" class="bg-hover-color"><?=$nbr['contest_name'];?></a></li>
-					<?php
-						}
-					?>
-					</ul>
-				</li>
+				<?php if (isset($salonCount) && $salonCount > 1) { ?>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle bg-hover-color" data-toggle="dropdown">Recent Salons<b class="caret"></b></a>
+                        <ul class="dropdown-menu">
+                        <?php
+                            $sql = "SELECT yearmonth, contest_name FROM contest WHERE results_ready > 0 ORDER BY yearmonth DESC";
+                            $nbq = mysqli_query($DBCON, $sql);
+                            while ($nbr = mysqli_fetch_array($nbq)) {
+                        ?>
+                            <li><a href="salon.php?id=<?=$nbr['yearmonth'];?>" class="bg-hover-color"><?=$nbr['contest_name'];?></a></li>
+                        <?php
+                            }
+                        ?>
+                        </ul>
+                    </li>
 
-				<li><a href="/catalog.php" class="bg-hover-color">Past Catalogs</a></li>
+                    <li><a href="/catalog.php" class="bg-hover-color">Past Catalogs</a></li>
+				<?php } ?>
 
 				<li><a href="/contact_us.php" class="bg-hover-color">Contact Us</a></li>
 			</ul>
