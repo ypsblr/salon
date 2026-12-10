@@ -38,16 +38,18 @@ if (!function_exists("club_config")) {
 			"state",
 			"country",
 			"pincode",
+			"google_maps_embed_url",
 			"footer_about",
 			"home_about_host",
 			"fp_number_label",
+			"status_pending_actions_help",
 		);
 	}
 
 	function club_config_ini_line($key, $value) {
 		if ($value === "")
 			return $key . " = ";
-		if ($key === "footer_about" || $key === "home_about_host")
+		if ($key === "footer_about" || $key === "home_about_host" || $key === "status_pending_actions_help")
 			$value = preg_replace('/\s+/u', ' ', trim(str_replace(array("\r\n", "\r", "\n"), " ", $value)));
 		$escaped = str_replace(array("\\", "\""), array("\\\\", "\\\""), $value);
 		return $key . ' = "' . $escaped . '"';
@@ -128,6 +130,35 @@ if (!function_exists("club_config")) {
 
 	function fp_number_label_html() {
 		return htmlspecialchars(fp_number_label(), ENT_QUOTES, "UTF-8");
+	}
+
+	function club_status_pending_actions_help_default() {
+		return "<b><span class='text-danger'>PENDING ACTIONS</span></b> - Pictures uploaded are reviewed by {club_short_name} Review team "
+			. "to help the participants submit qualifying pictures. If the review team identifies any compliance issues or "
+			. "opportunities for improvement with the pictures uploaded, an email notification is generated to the "
+			. "participant. If the participant does not address the issue by replacing the picture / title, the picture may "
+			. "get rejected during the judging. If this column shows &quot;YES&quot;, it means that emails have been sent to "
+			. "the participant notifying corrective actions required. Please check your emails. Please write to us if you need "
+			. "any assistance.";
+	}
+
+	function club_status_pending_actions_help_raw() {
+		$text = club_config("status_pending_actions_help");
+		if ($text === "")
+			$text = club_status_pending_actions_help_default();
+		return $text;
+	}
+
+	function club_status_pending_actions_help_raw_html() {
+		return htmlspecialchars(club_status_pending_actions_help_raw(), ENT_QUOTES, "UTF-8");
+	}
+
+	function club_status_pending_actions_help_html() {
+		$tpl = club_status_pending_actions_help_raw();
+		$map = array(
+			"{club_short_name}" => club_short_name_html(),
+		);
+		return str_replace(array_keys($map), array_values($map), $tpl);
 	}
 
 	/** Years since establishment (DateInterval from estd date to today). */
@@ -519,6 +550,36 @@ if (!function_exists("club_config")) {
 
 	function pincode_html() {
 		return htmlspecialchars(pincode(), ENT_QUOTES, "UTF-8");
+	}
+
+	function google_maps_embed_url() {
+		return trim(club_config("google_maps_embed_url"));
+	}
+
+	function google_maps_embed_url_html() {
+		return htmlspecialchars(google_maps_embed_url(), ENT_QUOTES, "UTF-8");
+	}
+
+	/** Sanitized embed URL for iframe src (https Google Maps embed only). */
+	function google_maps_embed_src() {
+		$url = google_maps_embed_url();
+		if ($url === "")
+			return "";
+		$parsed = parse_url($url);
+		if (! is_array($parsed) || empty($parsed["host"]))
+			return "";
+		$host = strtolower($parsed["host"]);
+		if ($host !== "www.google.com" && $host !== "google.com" && $host !== "maps.google.com")
+			return "";
+		if (empty($parsed["path"]) || strpos($parsed["path"], "/maps/embed") !== 0)
+			return "";
+		if (! empty($parsed["scheme"]) && strtolower($parsed["scheme"]) !== "https")
+			return "";
+		return $url;
+	}
+
+	function google_maps_embed_src_html() {
+		return htmlspecialchars(google_maps_embed_src(), ENT_QUOTES, "UTF-8");
 	}
 
 	function club_logo_filename() {

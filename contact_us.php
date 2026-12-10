@@ -121,12 +121,14 @@ include_once("inc/lib.php");
 						<b><u><?php echo club_contact1_label_html(); ?></u></b>: <?php echo club_contact1_name_html(); ?> | <?php echo club_contact1_email_html(); ?><br><br>
 						<b><u><?php echo club_contact2_label_html(); ?></u></b>: <?php echo club_contact2_name_html(); ?> | <?php echo club_contact2_email_html(); ?><br><br>
                     </p>
+					<?php if (google_maps_embed_src() !== "") { ?>
 					<h2 class="headline text-color">
 						<span class="border-color">Google Map</span>
 					</h2>
 					<div class="embed-responsive embed-responsive-4by3">
-						<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15552.157548942632!2d77.58395861939744!3d12.969331501008284!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1673793fefc5%3A0xffb51bb3af1f933a!2sYouth+Photographic+Society!5e0!3m2!1sen!2sin!4v1490210340483" width="400" height="300" frameborder="0" style="border:0" allowfullscreen></iframe>
+						<iframe src="<?php echo google_maps_embed_src_html(); ?>" width="400" height="300" frameborder="0" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>
 					</div>
+					<?php } ?>
 				</div>
 			</div>
 			<!-- FOOTER -->

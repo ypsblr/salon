@@ -210,6 +210,19 @@ $config = club_config();
 				</div>
 
 				<div class="hpanel">
+					<div class="panel-heading"><h4>Status page</h4></div>
+					<div class="panel-body">
+						<div class="row form-group">
+							<div class="col-sm-12">
+								<label for="status_pending_actions_help">“Pending actions” column help text</label>
+								<textarea class="form-control" name="status_pending_actions_help" id="status_pending_actions_help" rows="6"><?php echo club_status_pending_actions_help_raw_html(); ?></textarea>
+								<p class="text-muted small">Shown below the status table on <code>status.php</code>. HTML is allowed (e.g. <code>&lt;b&gt;</code>, <code>&lt;span class="text-danger"&gt;</code>). Placeholder: <code>{club_short_name}</code>. Leave blank to use the built-in default.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="hpanel">
 					<div class="panel-heading"><h4>Registration</h4></div>
 					<div class="panel-body">
 						<div class="row form-group">
@@ -410,6 +423,15 @@ $config = club_config();
 								<label for="pincode">Pincode</label>
 								<input type="text" class="form-control" name="pincode" id="pincode"
 									value="<?php echo pincode_html(); ?>">
+							</div>
+						</div>
+						<div class="row form-group">
+							<div class="col-sm-12">
+								<label for="google_maps_embed_url">Google Maps embed URL (Contact Us page)</label>
+								<input type="url" class="form-control" name="google_maps_embed_url" id="google_maps_embed_url"
+									value="<?php echo google_maps_embed_url_html(); ?>"
+									placeholder="https://www.google.com/maps/embed?pb=...">
+								<p class="text-muted small">In Google Maps: Share → Embed a map → copy the <code>src</code> URL from the iframe (starts with <code>https://www.google.com/maps/embed</code>). Leave blank to hide the map on Contact Us.</p>
 							</div>
 						</div>
 					</div>

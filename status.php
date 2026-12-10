@@ -176,13 +176,7 @@ function rejection_text($notifications) {
                     <div class="row">
                         <div class="col-sm-12">
                             <div style="text-align: justify; margin: 15px;">
-                                <b><span class='text-danger'>PENDING ACTIONS</span></b> - Pictures uploaded are reviewed by <?php echo club_short_name_html(); ?> Review team
-                                to help the participants submit qualifying pictures. If the review team identifies any compliance issues or
-                                opportunities for improvement with the pictures uploaded, an email notification is generated to the
-                                participant. If the participant does not address the issue by replacing the picture / title, the picture may
-                                get rejected during the judging. If this column shows &quot;YES&quot;, it means that emails have been sent to
-                                the participnt notifying corrective actions required. Please check your emails. Please write to us if you need
-                                any assistance.
+                                <?php echo club_status_pending_actions_help_html(); ?>
                             </div>
                         </div>
                     </div>
