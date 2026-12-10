@@ -28,12 +28,12 @@
 	<div class="panel-body">
 		<div class="row">
 			<div class="col-sm-8">
-				<p>If you had participated in the <?php echo club_short_name_html(); ?> Salon in the past, your profile must already be available. You can login using your email and your last
+				<!-- <p>If you had participated in the <?php echo club_short_name_html(); ?> Salon in the past, your profile must already be available. You can login using your email and your last
 					registered password. If you do not know the password, you can enter your email ID and click on <i>Reset Password</i> button.</p>
 				<p>Members of <?php echo club_name_html(); ?> should login using email registered with <?php echo club_short_name_html(); ?> or using the <?php echo club_short_name_html(); ?> Member ID along with <?php echo club_short_name_html(); ?> Member password entered on <?php echo club_short_name_html(); ?> Website.
 					If you do not remember the <?php echo club_short_name_html(); ?> Member password, you can visit <a href="<?php echo yps_website_with_www_html(); ?>" target="_blank"><?php echo club_short_name_html(); ?> Website</a>,
 					reset member password using the <a href="<?php echo yps_website_with_www_html(); ?>/membership-login/password-reset/" target="_blank">Forgot Password?</a> link,
-					and then login here using the password sent to you through email.</p>
+					and then login here using the password sent to you through email.</p> -->
 				<p>The following restrictions are enforced on uploaded pictures.</p>
 				<ol>
 					<li>The <b>Maximum Width or Breadth or Horizontal Side or X Axis is <?= MAX_PIC_WIDTH;?> pixels</b></li>
