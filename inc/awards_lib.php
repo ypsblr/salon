@@ -4,6 +4,9 @@
 
 <!-- PHP Functions used for generating Code -->
 <?php
+if (! function_exists("currency_symbol_html")) {
+	include_once(__DIR__ . "/club.php");
+}
 // Generates list of Award Groups for generating nav-pill tabs
 function awards_generate_ag_list() {
 	global $DBCON;
@@ -138,7 +141,7 @@ function awards_property_line($row){
 		}
 		if ($row['cash_award'] != 0) {
 ?>
-			<i class="fa fa-money" aria-hidden="true" style="margin-left: 8px;" title="Award Money"></i> Rs. <?php echo $row['cash_award'];?>/-
+			<i class="fa fa-money" aria-hidden="true" style="margin-left: 8px;" title="Award Money"></i> <?php echo currency_symbol_html(); ?> <?php echo $row['cash_award'];?>/-
 <?php
 		}
 ?>

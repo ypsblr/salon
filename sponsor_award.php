@@ -122,7 +122,7 @@ function refreshCaptcha(){
 													echo $award_line;
 												?>
 												</a>
-												<p class="text-muted small">Rs. <?php echo sprintf("%7.0f", $award_row['sponsorship_per_award']);?> each</p>
+												<p class="text-muted small"><?php echo currency_symbol_html(); ?> <?php echo sprintf("%7.0f", $award_row['sponsorship_per_award']);?> each</p>
 											</div>
 											<div class="col-sm-4" style="padding-left: 5px; padding-right: 5px;">
 												<?php
@@ -180,7 +180,7 @@ function refreshCaptcha(){
 												echo $award_line;
 											?>
 											</a>
-											<p class="text-muted small">Rs. <?php echo sprintf("%7.0f", $award_row['sponsorship_per_award']);?> each</p>
+											<p class="text-muted small"><?php echo currency_symbol_html(); ?> <?php echo sprintf("%7.0f", $award_row['sponsorship_per_award']);?> each</p>
 										</div>
 										<div class="col-sm-4" style="padding-left: 5px; padding-right: 5px;">
 											<?php
@@ -228,7 +228,7 @@ function refreshCaptcha(){
 												echo $award_line;
 											?>
 											</a>
-											<p class="text-muted small">Rs. <?php echo sprintf("%7.0f", $award_row['sponsorship_per_award']);?> each</p>
+											<p class="text-muted small"><?php echo currency_symbol_html(); ?> <?php echo sprintf("%7.0f", $award_row['sponsorship_per_award']);?> each</p>
 										</div>
 										<div class="col-sm-4" style="padding-left: 5px; padding-right: 5px;">
 											<?php

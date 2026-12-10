@@ -233,6 +233,14 @@ $config = club_config();
 									placeholder="FP Number">
 								<p class="text-muted small">Label for the profile-number field on signup, profile update, and the member page. Leave blank to use “FP Number”.</p>
 							</div>
+							<div class="col-sm-6">
+								<label for="currency_symbol">Currency symbol</label>
+								<input type="text" class="form-control" name="currency_symbol" id="currency_symbol"
+									value="<?php echo currency_symbol_html(); ?>"
+									placeholder="Rs."
+									maxlength="16">
+								<p class="text-muted small">Shown before money amounts on awards, sponsorship, and similar pages (e.g. <code>Rs.</code>, <code>$</code>, <code>€</code>). Leave blank to use <code>Rs.</code></p>
+							</div>
 						</div>
 					</div>
 				</div>

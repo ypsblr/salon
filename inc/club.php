@@ -42,6 +42,7 @@ if (!function_exists("club_config")) {
 			"footer_about",
 			"home_about_host",
 			"fp_number_label",
+			"currency_symbol",
 			"status_pending_actions_help",
 		);
 	}
@@ -130,6 +131,17 @@ if (!function_exists("club_config")) {
 
 	function fp_number_label_html() {
 		return htmlspecialchars(fp_number_label(), ENT_QUOTES, "UTF-8");
+	}
+
+	function currency_symbol() {
+		$symbol = club_config("currency_symbol");
+		if ($symbol === "")
+			$symbol = "Rs.";
+		return $symbol;
+	}
+
+	function currency_symbol_html() {
+		return htmlspecialchars(currency_symbol(), ENT_QUOTES, "UTF-8");
 	}
 
 	function club_status_pending_actions_help_default() {
