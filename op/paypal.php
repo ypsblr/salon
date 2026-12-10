@@ -10,7 +10,8 @@ include_once(__DIR__ . "/../inc/club.php");
 
 function initiate_paypal($purpose, $amount, $currency, $yearmonth, $profile_id, $name, $email, $phone, $redirect, $cancelled) {
 	// PayPal settings for Production
-	$paypal_email = "treasurer@ypsbengaluru.com";				// Live Account
+	// $paypal_email = "treasurer@ypsbengaluru.com"; // Live Account
+	$paypal_email = "ifrp.photo@gmail.com";
 	$return_url = http_method() . $_SERVER['SERVER_NAME'] . "/" . $redirect;
 	$cancel_url = http_method() . $_SERVER['SERVER_NAME'] . "/" . $cancelled;
 	$notify_url = http_method() . $_SERVER['SERVER_NAME'] . "/op/paypal_hook.php";

@@ -62,14 +62,14 @@
 				</ul>
 			</div>
 			<div class="col-sm-4">
-				<p><big><b>Video Guide for All</b></big></p>
-				<a data-toggle="modal" data-target="#video-non-member" href="#">
-					<img src="/video/video_non_member.gif" style="max-width: 100%;">
-				</a>
-				<hr>
                 <?php if ($ypsSalon) { ?>
+                    <p><big><b>Video Guide for All</b></big></p>
+                        <a data-toggle="modal" data-target="#video-non-member" href="#">
+                        <img src="/video/video_non_member.gif" style="max-width: 100%;">
+                    </a>
+                    <hr>
                     <p><big><b>Video Guide for <?php echo club_short_name_html(); ?> Members</b></big></p>
-                    <a data-toggle="modal" data-target="#video-member" href="#">
+                        <a data-toggle="modal" data-target="#video-member" href="#">
                         <img src="/video/video_member.gif" style="max-width: 100%;">
                     </a>
                 <?php } ?>
