@@ -183,8 +183,8 @@ if (!function_exists("club_config")) {
 
 	function host_phone() {
 		$phone = club_config("host_phone");
-		if ($phone === "")
-			$phone = "+91-9513-YPS-BLR (+91-9513-977-257)";
+		// if ($phone === "")
+		// 	$phone = "+91-9513-YPS-BLR (+91-9513-977-257)";
 		return $phone;
 	}
 

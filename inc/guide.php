@@ -58,7 +58,7 @@
 					}
 				?>
 					<li class="list-group-item"><a href="term_condition.php">Terms &amp; Conditions</a></li>
-					<li class="list-group-item"><a href="<?php echo yps_website_with_www_html(); ?>/membership-join/" target="_blank">Join <?php echo club_short_name_html(); ?></a></li>
+					<li class="list-group-item"><a href="<?php echo membership_join_url_html(); ?>" target="_blank">Join <?php echo club_short_name_html(); ?></a></li>
 				</ul>
 			</div>
 			<div class="col-sm-4">

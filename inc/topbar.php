@@ -15,7 +15,9 @@
 			?>
 			<div class="col-sm-8 hidden-xs">
 				<a href="mailto:<?php echo salon_email_html(); ?>" class="first-child"><i class="fa fa-envelope"></i> Email<span class="hidden-sm">: <?php echo salon_email_html(); ?></span></a>
-				<span class="phone"><i class="fa fa-phone-square"></i> Phone.: +91-9513-<?php echo club_short_name_html(); ?>-BLR (+91-9513-977-257)</span>
+				<?php if (host_phone() !== "") { ?>
+				    <span class="phone"><i class="fa fa-phone-square"></i> Phone.: <?php echo host_phone_html(); ?></span>
+				<?php } ?>
 			</div>
 			<?php
 				}
