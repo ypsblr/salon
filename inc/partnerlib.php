@@ -121,10 +121,12 @@ function partner_display($yearmonth) {
 				</p>
 			</div>
 		</div>
+<?php
+		}
+?>
 	</div>
 </div>
 <?php
-		}
 	}
 }
 
