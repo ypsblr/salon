@@ -38,11 +38,14 @@ table th, td {
 						<?php echo club_home_about_host_html($contestName); ?>
 					</p>
 					<p><b><i>- <?=$contestName;?> Committee</i></b></p>
+					<?php
+						$sql = "SELECT * FROM recognition WHERE yearmonth = '$contest_yearmonth' ORDER BY short_code";
+						$query = mysqli_query($DBCON, $sql) or sql_error($sql, mysqli_error($DBCON), __FILE__, __LINE__);
+						if (mysqli_num_rows($query) > 0) {
+					?>
 					<div class="well"  style="background-color: white; padding : 8px;">
 						<div class="row">
 						<?php
-							$sql = "SELECT * FROM recognition WHERE yearmonth = '$contest_yearmonth' ORDER BY short_code";
-							$query = mysqli_query($DBCON, $sql) or sql_error($sql, mysqli_error($DBCON), __FILE__, __LINE__);
 							while ($row = mysqli_fetch_array($query)) {
 						?>
 							<div class="col-sm-2">
@@ -54,6 +57,9 @@ table th, td {
 						?>
 						</div>
 					</div>
+					<?php
+						}
+					?>
 
 					<!-- Display Results if available -->
 					<?php
