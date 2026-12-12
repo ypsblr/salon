@@ -22,7 +22,12 @@ include_once("inc/session.php");
 			<div class="row">
 				<div class="col-sm-12 col-md-12 col-lg-12" style="padding-left:3%">
 
-                    <!-- Patronage Section -->			    
+                    <!-- Patronage Section -->
+					<?php
+						$sql = "SELECT * FROM recognition WHERE yearmonth = '$contest_yearmonth' ORDER BY short_code";
+						$query = mysqli_query($DBCON, $sql) or sql_error($sql, mysqli_error($DBCON), __FILE__, __LINE__);
+						if (mysqli_num_rows($query) > 0) {
+					?>
     				<div class="panel-group" id="sections">
     					<div class="panel panel-default">
     						<div class="panel-heading">
@@ -38,6 +43,9 @@ include_once("inc/session.php");
     						</div>
     					</div>
     				</div>
+					<?php
+						}
+					?>
 
 
 					<!-- Awards by Section -->

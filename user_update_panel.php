@@ -195,6 +195,84 @@ if(isset($_SESSION['USER_ID'])) {
 							</div>
 						</div>
 
+						<div class="form-group">
+							<div class="row">
+								<div class="col-sm-6">
+									<label for="address">Address *</label>
+									<input type="text" class="form-control text-uppercase" name="address_1" id="address_1" placeholder="Your Address" value="<?=$tr_user['address_1'];?>" >
+									<input type="text" class="form-control text-uppercase" name="address_2" id="address_2" value="<?=$tr_user['address_2'];?>" >
+									<input type="text" class="form-control text-uppercase" name="address_3" id="address_3" value="<?=$tr_user['address_3'];?>" >
+									<div class="form-group">
+										<div class="row">
+											<div class="col-sm-12">
+												<label for="country">Country *</label>
+											<?php
+												//if ($tr_user['payment_received'] == 0) {
+											?>
+												<select class="form-control" name="country_id" id="country_id" required>
+												<!--option value="">Select Country</option-->
+											<?php
+													$sql = "SELECT country_id, country_name FROM country ORDER BY country_name ASC";
+													$rs = mysqli_query($DBCON, $sql) or sql_error($sql, mysqli_error($DBCON), __FILE__, __LINE__);
+													while($row = mysqli_fetch_array($rs)) {
+											?>
+													<option value="<?php echo $row['country_id'];?>" <?php echo ($tr_user['country_id'] == $row['country_id']) ? 'selected' : '' ?> >
+														<?php echo $row['country_name'];?>
+													</option>
+											<?php
+													}
+											?>
+												</select>
+											<?php
+												//}
+												//else {
+													// Do not allow country to be changed after payment has been made successfully
+													// This is done by creating a disabled select field and a hidden field to the same name holding country id
+													// $sql = "SELECT country_id, country_name FROM country WHERE country_id = '" . $tr_user['country_id'] . "' ";
+													// $rs = mysqli_query($DBCON, $sql) or sql_error($sql, mysqli_error($DBCON), __FILE__, __LINE__);
+													// $row = mysqli_fetch_array($rs);
+											?>
+<!--
+														<input type="hidden" name="country_id" value="<?php //echo $tr_user['country_id'];?>" >
+														<select class="form-control" name="country_id" id="country_id" disabled>
+															<option value="<?php //echo $tr_user['country_id'];?>" selected><?php //echo $row['country_name'];?></option>
+														</select>
+-->
+											<?php
+												// }
+											?>
+											</div>
+										</div>
+									</div>
+									<!-- <p class="text text-muted">Please make a proper country selection. If country is 'India' payment will be accepted only in Indian Rupees. For all other countries,
+										payment will be accepted only in US Dollars.
+									</p> -->
+								</div>
+								<div class="col-sm-6">
+									<div class="form-group">
+										<div class="row">
+											<div class="col-sm-12">
+												<label for="city">City *</label>
+												<input type="text" name="city" class="form-control text-uppercase" id="city" value="<?php echo $tr_user['city'];?>">
+											</div>
+										</div>
+									</div>
+									<div class="form-group">
+										<div class="row">
+											<div class="col-sm-8">
+												<label for="state">State *</label>
+												<input type="text" name="state" id="state" class="form-control text-uppercase" value="<?php echo $tr_user['state'];?>" >
+											</div>
+											<div class="col-sm-4">
+												<label for="PIN/ZIP">PIN/ZIP *</label>
+												<input type="text" name="pin" id="pin" class="form-control margin-bottom-xs text-uppercase" value="<?php echo $tr_user['pin'];?>" >
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
 						<div class="row">
 							<div class="col-sm-12">
 								<div class="form-group">
@@ -380,84 +458,6 @@ if(isset($_SESSION['USER_ID'])) {
 										}
 									}	// Not a YPS Member
 								?>
-							</div>
-						</div>
-
-						<div class="form-group">
-							<div class="row">
-								<div class="col-sm-6">
-									<label for="address">Address *</label>
-									<input type="text" class="form-control text-uppercase" name="address_1" id="address_1" placeholder="Your Address" value="<?=$tr_user['address_1'];?>" >
-									<input type="text" class="form-control text-uppercase" name="address_2" id="address_2" value="<?=$tr_user['address_2'];?>" >
-									<input type="text" class="form-control text-uppercase" name="address_3" id="address_3" value="<?=$tr_user['address_3'];?>" >
-									<!-- <p class="text text-muted">Please make a proper country selection. If country is 'India' payment will be accepted only in Indian Rupees. For all other countries,
-										payment will be accepted only in US Dollars.
-									</p> -->
-								</div>
-								<div class="col-sm-6">
-									<div class="form-group">
-										<div class="row">
-											<div class="col-sm-12">
-												<label for="city">City *</label>
-												<input type="text" name="city" class="form-control text-uppercase" id="city" value="<?php echo $tr_user['city'];?>">
-											</div>
-										</div>
-									</div>
-									<div class="form-group">
-										<div class="row">
-											<div class="col-sm-8">
-												<label for="state">State *</label>
-												<input type="text" name="state" id="state" class="form-control text-uppercase" value="<?php echo $tr_user['state'];?>" >
-											</div>
-											<div class="col-sm-4">
-												<label for="PIN/ZIP">PIN/ZIP *</label>
-												<input type="text" name="pin" id="pin" class="form-control margin-bottom-xs text-uppercase" value="<?php echo $tr_user['pin'];?>" >
-											</div>
-										</div>
-									</div>
-									<div class="form-group">
-										<div class="row">
-											<div class="col-sm-12">
-												<label for="country">Country *</label>
-											<?php
-												//if ($tr_user['payment_received'] == 0) {
-											?>
-												<select class="form-control" name="country_id" id="country_id" required>
-												<!--option value="">Select Country</option-->
-											<?php
-													$sql = "SELECT country_id, country_name FROM country ORDER BY country_name ASC";
-													$rs = mysqli_query($DBCON, $sql) or sql_error($sql, mysqli_error($DBCON), __FILE__, __LINE__);
-													while($row = mysqli_fetch_array($rs)) {
-											?>
-													<option value="<?php echo $row['country_id'];?>" <?php echo ($tr_user['country_id'] == $row['country_id']) ? 'selected' : '' ?> >
-														<?php echo $row['country_name'];?>
-													</option>
-											<?php
-													}
-											?>
-												</select>
-											<?php
-												//}
-												//else {
-													// Do not allow country to be changed after payment has been made successfully
-													// This is done by creating a disabled select field and a hidden field to the same name holding country id
-													// $sql = "SELECT country_id, country_name FROM country WHERE country_id = '" . $tr_user['country_id'] . "' ";
-													// $rs = mysqli_query($DBCON, $sql) or sql_error($sql, mysqli_error($DBCON), __FILE__, __LINE__);
-													// $row = mysqli_fetch_array($rs);
-											?>
-<!--
-														<input type="hidden" name="country_id" value="<?php //echo $tr_user['country_id'];?>" >
-														<select class="form-control" name="country_id" id="country_id" disabled>
-															<option value="<?php //echo $tr_user['country_id'];?>" selected><?php //echo $row['country_name'];?></option>
-														</select>
--->
-											<?php
-												// }
-											?>
-											</div>
-										</div>
-									</div>
-								</div>
 							</div>
 						</div>
 
