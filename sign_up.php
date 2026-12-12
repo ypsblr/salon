@@ -257,6 +257,65 @@ $campaign_media_list = ["cm_email" => "Email", "cm_website" => "Website", "cm_fr
 							<div class="form-group">
 								<div class="row">
 									<div class="col-sm-6">
+										<label for="address">Address *</label>
+										<input type="text" class="form-control text-uppercase" name="address_1" id="address_1" placeholder="Your Address" value="<?=$profile['address'];?>" >
+										<input type="text" class="form-control text-uppercase" name="address_2" id="address_2" >
+										<input type="text" class="form-control text-uppercase" name="address_3" id="address_3" >
+<!--
+										<p class="text text-muted">Please make a proper country selection. If country is 'India' payment will be accepted only in Indian Rupees. For all other countries,
+											payment will be accepted only in US Dollars.
+										</p>
+-->
+									</div>
+									<div class="col-sm-6">
+										<div class="form-group">
+											<div class="row">
+												<div class="col-sm-12">
+													<label for="city">City *</label>
+													<input type="text" name="city" class="form-control text-uppercase" id="city" value="<?=$profile['city'];?>" >
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<div class="row">
+												<div class="col-sm-8">
+													<label for="email">State *</label>
+													<input type="text" name="state" id="state" class="form-control text-uppercase" value="<?=$profile['state'];?>" >
+												</div>
+												<div class="col-sm-4">
+													<label for="PIN/ZIP">PIN/ZIP *</label>
+													<input type="text" name="pin" id="pin" class="form-control margin-bottom-xs text-uppercase" value="<?=$profile['pin'];?>" >
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<div class="row">
+												<div class="col-sm-12">
+													<label for="country">Country *</label>
+													<select class="form-control" name="country_id" id="country_id" value="101" required>
+													<!--option value="">Select Country</option-->
+												<?php
+														$sql = "SELECT country_id, country_name FROM country ORDER BY country_name ASC";
+														$rs = mysqli_query($DBCON, $sql) or sql_error($sql, mysqli_error($DBCON), __FILE__, __LINE__);
+														while($row = mysqli_fetch_array($rs)) {
+												?>
+														<option value="<?php echo $row['country_id'];?>" <?php echo $row['country_id'] == 101 ? "selected" : "";?> >
+															<?php echo $row['country_name'];?>
+														</option>
+												<?php
+														}
+												?>
+													</select>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="form-group">
+								<div class="row">
+									<div class="col-sm-6">
 										<label for="phone">Phone Number *</label>
 										<div class="input-group">
 											<span class="input-group-btn"><button class="btn btn-default"><span id="dial_prefix">+91</span></button></span>
@@ -405,65 +464,6 @@ $campaign_media_list = ["cm_email" => "Email", "cm_website" => "Website", "cm_fr
 									<?php
 										}	// Not a YPS Member
 									?>
-								</div>
-							</div>
-
-							<div class="form-group">
-								<div class="row">
-									<div class="col-sm-6">
-										<label for="address">Address *</label>
-										<input type="text" class="form-control text-uppercase" name="address_1" id="address_1" placeholder="Your Address" value="<?=$profile['address'];?>" >
-										<input type="text" class="form-control text-uppercase" name="address_2" id="address_2" >
-										<input type="text" class="form-control text-uppercase" name="address_3" id="address_3" >
-<!--
-										<p class="text text-muted">Please make a proper country selection. If country is 'India' payment will be accepted only in Indian Rupees. For all other countries,
-											payment will be accepted only in US Dollars.
-										</p>
--->
-									</div>
-									<div class="col-sm-6">
-										<div class="form-group">
-											<div class="row">
-												<div class="col-sm-12">
-													<label for="city">City *</label>
-													<input type="text" name="city" class="form-control text-uppercase" id="city" value="<?=$profile['city'];?>" >
-												</div>
-											</div>
-										</div>
-										<div class="form-group">
-											<div class="row">
-												<div class="col-sm-8">
-													<label for="email">State *</label>
-													<input type="text" name="state" id="state" class="form-control text-uppercase" value="<?=$profile['state'];?>" >
-												</div>
-												<div class="col-sm-4">
-													<label for="PIN/ZIP">PIN/ZIP *</label>
-													<input type="text" name="pin" id="pin" class="form-control margin-bottom-xs text-uppercase" value="<?=$profile['pin'];?>" >
-												</div>
-											</div>
-										</div>
-										<div class="form-group">
-											<div class="row">
-												<div class="col-sm-12">
-													<label for="country">Country *</label>
-													<select class="form-control" name="country_id" id="country_id" value="101" required>
-													<!--option value="">Select Country</option-->
-												<?php
-														$sql = "SELECT country_id, country_name FROM country ORDER BY country_name ASC";
-														$rs = mysqli_query($DBCON, $sql) or sql_error($sql, mysqli_error($DBCON), __FILE__, __LINE__);
-														while($row = mysqli_fetch_array($rs)) {
-												?>
-														<option value="<?php echo $row['country_id'];?>" <?php echo $row['country_id'] == 101 ? "selected" : "";?> >
-															<?php echo $row['country_name'];?>
-														</option>
-												<?php
-														}
-												?>
-													</select>
-												</div>
-											</div>
-										</div>
-									</div>
 								</div>
 							</div>
 

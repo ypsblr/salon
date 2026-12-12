@@ -60,7 +60,7 @@ include_once(__DIR__ . "/../inc/club.php");
 									$signup_label = "Email (<small>or {$club} Member ID for {$club} Members</small>) *";
 									$signup_placeholder = "Email or {$club}-MEMBER-ID";
 								} else {
-									$signup_note = "To Sign up, enter your Email Id, Phone Number and click on the [Register as new User] button.";
+									$signup_note = "To Sign up, enter your Email Id, Phone Number (without Country Code) and click on the [Register as new User] button.";
 									$signup_label = "Email *";
 									$signup_placeholder = "Email";
 								}
