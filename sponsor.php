@@ -40,7 +40,7 @@ $contests_with_sponsorship_open = spn_sponsorship_open_contest_list("pic");
 <?php include_once("inc/header.php"); ?>
 
 <!-- Google reCaptcha -->
-<script src='https://www.google.com/recaptcha/api.js' async defer></script>
+<script src="https://www.google.com/recaptcha/enterprise.js"></script>
 
 <script type='text/javascript'>
 function refreshCaptcha(){
@@ -213,7 +213,7 @@ function refreshCaptcha(){
 								<div class="row">
 									<div class="col-sm-3"></div>
 									<div class="col-lg-6 col-md-6 col-sm-6">
-										<div class="g-recaptcha" data-sitekey="6LfpiFQUAAAAALdj6b1ZSgKJjh7LQkxXo_Xs2KNu"></div>
+										<div class="g-recaptcha" data-sitekey="6LfoEz8uAAAAAFlDd-17AC3YcWZ0UcdLtrQ_jE17" data-action="LOGIN"></div>
 									</div>
 									<div class="col-sm-3">
 										<br>
