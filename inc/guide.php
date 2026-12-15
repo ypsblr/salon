@@ -131,7 +131,7 @@
 							<?=$salon_team_chairman['member_name'];?>
 							<?php echo ($salon_team_chairman['honors'] != "") ? "<br><i><small>" . $salon_team_chairman['honors'] . "</small></i>" : "";?>
 							<?php echo ($salon_team_chairman['phone'] != "") ? "<br><i class='fa fa-phone'></i> " . $salon_team_chairman['phone'] : "";?>
-							<?php echo ($salon_team_chairman['email'] != "") ? "<br><i class='fa fa-at'></i> " . $salon_team_chairman['email'] : "";?>
+							<?php echo ($salon_team_chairman['email'] != "") ? "<br><i class='fa fa-envelope'></i> " . $salon_team_chairman['email'] : "";?>
 						</div>
 					</div>
 				</div>
@@ -147,7 +147,7 @@
 							<?=$salon_team_secretary['member_name'];?>
 							<?php echo ($salon_team_secretary['honors'] != "") ? "<br><i><small>" . $salon_team_secretary['honors'] . "</small></i>" : "";?>
 							<?php echo ($salon_team_secretary['phone'] != "") ? "<br><i class='fa fa-phone'></i> " . $salon_team_secretary['phone'] : "";?>
-							<?php echo ($salon_team_secretary['email'] != "") ? "<br><i class='fa fa-at'></i> " . $salon_team_secretary['email'] : "";?>
+							<?php echo ($salon_team_secretary['email'] != "") ? "<br><i class='fa fa-envelope'></i> " . $salon_team_secretary['email'] : "";?>
 						</div>
 					</div>
 				</div>
