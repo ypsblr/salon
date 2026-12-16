@@ -26,8 +26,9 @@ include_once("inc/connect.php");
 include_once("inc/lib.php");
 include_once("inc/get_contest.php");
 
-// Encryption Key
-$_SESSION['SALONBOND'] = sprintf("%x%x", rand(100001, 999999), rand(100001, 999999));
+// Encryption key for encrypted AJAX forms (stable for the session; do not rotate each request)
+if (empty($_SESSION['SALONBOND']))
+	$_SESSION['SALONBOND'] = sprintf("%x%x", rand(100001, 999999), rand(100001, 999999));
 
 $_SESSION['SALON_SESSION_START'] = time();
 

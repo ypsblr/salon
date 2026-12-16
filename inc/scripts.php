@@ -69,7 +69,7 @@ function tz_offest($tz) {
 		$(document).ready(function() {
 			swal({
 				title: 'Error',
-				text:  '<?php echo str_replace_quotes($_SESSION['err_msg']); ?>',
+				text:  '<?php echo str_replace_quotes(club_contest_label($_SESSION['err_msg'])); ?>',
 				icon: "error",
 				button: 'Dismiss'
 			});
@@ -88,7 +88,7 @@ function tz_offest($tz) {
 		$(document).ready(function() {
 			swal({
 				title: 'Success',
-				text:  '<?php echo str_replace_quotes($_SESSION['success_msg']); ?>',
+				text:  '<?php echo str_replace_quotes(club_contest_label($_SESSION['success_msg'])); ?>',
 				icon: "success",
 				button: 'Great'
 			});
@@ -107,7 +107,7 @@ function tz_offest($tz) {
 		$(document).ready(function() {
 			swal({
 				title: 'Information',
-				text:  '<?php echo str_replace_quotes($_SESSION['info_msg']); ?>',
+				text:  '<?php echo str_replace_quotes(club_contest_label($_SESSION['info_msg'])); ?>',
 				icon: "info",
 				button: 'Thanks'
 			});
@@ -574,6 +574,31 @@ function tz_offest($tz) {
 	</script>
 
 	<script>
+		function getRecaptchaResponseToken() {
+			let token = "";
+			if (typeof grecaptcha !== "undefined") {
+				if (grecaptcha.enterprise && typeof grecaptcha.enterprise.getResponse === "function")
+					token = grecaptcha.enterprise.getResponse() || "";
+				else if (typeof grecaptcha.getResponse === "function")
+					token = grecaptcha.getResponse() || "";
+			}
+			if (!token) {
+				let el = document.querySelector("textarea[name='g-recaptcha-response']");
+				if (el && el.value)
+					token = el.value;
+			}
+			return token;
+		}
+
+		function resetRecaptchaWidget() {
+			if (typeof grecaptcha === "undefined")
+				return;
+			if (grecaptcha.enterprise && typeof grecaptcha.enterprise.reset === "function")
+				grecaptcha.enterprise.reset();
+			else if (typeof grecaptcha.reset === "function")
+				grecaptcha.reset();
+		}
+
 		function encryptFormData(formData) {
 			let encryptedFormData = new FormData();
 			let key, value;
@@ -593,6 +618,9 @@ function tz_offest($tz) {
 				else
 					encryptedFormData.append(key, value);
 			}
+			let captchaToken = getRecaptchaResponseToken();
+			if (captchaToken)
+				fields["g-recaptcha-response"] = captchaToken;
 			let ypsd = CryptoJS.AES.encrypt(JSON.stringify(fields), "<?= defined("SALONBOND") ? SALONBOND : "NOT_DEFINED";?>", { format: CryptoJSAesJson }).toString();
 			encryptedFormData.append("ypsd", ypsd);
 

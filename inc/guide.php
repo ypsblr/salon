@@ -158,7 +158,7 @@
 		<div class="row">
 			<p>
   				<a data-toggle="collapse" href="#salon-committee" aria-expanded="false" aria-controls="salon-committee" style="padding-left: 15px;">
-    				<b><span class="text-info">Salon Committee &gt;</span></b>
+    				<b><span class="text-info"><?php echo club_contest_label_html("Salon Committee"); ?> &gt;</span></b>
   				</a>
 			</p>
 			<div class="collapse" id="salon-committee">

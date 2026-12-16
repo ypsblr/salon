@@ -5,7 +5,7 @@
 	</div>
 	<div class="panel-body">
 		<h3 class="headline text-color" id="index-sections">Participant Categories</h3>
-		<p>The following categories of participants can participate in this Salon.</p>
+		<p><?php echo club_contest_label_html("The following categories of participants can participate in this Salon."); ?></p>
 		<table class="table table-bordered">
 		<thead>
 			<tr><th>Category</th><th>Eligibility & Features</th></tr>

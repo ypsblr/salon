@@ -439,7 +439,7 @@ if (isset($_SESSION['USER_ID']) && $_SESSION['USER_ID'] != "") {
 				$link = $menu['link'];
 			if ($menu['state'] != "hidden") {
 	?>
-	<li class="<?=$menu['state'];?>"><a href="<?=$link;?>" data-toggle="tooltip" title="<?=$menu['reason'];?>" ><i class="fa <?=$menu['icon'];?>"></i> <?=$menu['name'];?></a></li>
+	<li class="<?=$menu['state'];?>"><a href="<?=$link;?>" data-toggle="tooltip" title="<?php echo club_contest_label_html($menu['reason']); ?>" ><i class="fa <?=$menu['icon'];?>"></i> <?php echo club_contest_label_html($menu['name']); ?></a></li>
 	<?php
 			}
 		}

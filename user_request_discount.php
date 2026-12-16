@@ -211,10 +211,10 @@ if (mysqli_num_rows($fc) == 0)
 							<hr>
 							<h5 class="text text-color">Confirmation</h5>
 							<ul>
-								<li>Our Club is keen on participating in this Salon.</li>
-								<li>I represent the Club members as Group Coordinator for this Salon.</li>
+								<li><?php echo club_contest_label_html("Our Club is keen on participating in this Salon."); ?></li>
+								<li><?php echo club_contest_label_html("I represent the Club members as Group Coordinator for this Salon."); ?></li>
 								<li>We request <?php echo club_short_name_html(); ?> to offer us the best discount possible for the participation specified above.</li>
-								<li>We have read and understood the Salon's terms of conditions, dates and normal fee structure.</li>
+								<li><?php echo club_contest_label_html("We have read and understood the Salon's terms of conditions, dates and normal fee structure."); ?></li>
 								<li>We understand that if the club participation falls short of the numbers promised above, <?php echo club_short_name_html(); ?> has the right
 									to,
 									<ol>

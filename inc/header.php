@@ -2,7 +2,7 @@
 <!-- <meta charset="utf-8"> --->
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <!-- General Tags -->
-<meta name="description" content="4th National Photography Salon by <?php echo club_short_name_html(); ?>">
+<meta name="description" content="<?php echo club_contest_label_html("4th National Photography Salon by"); ?> <?php echo club_short_name_html(); ?>">
 <meta name="keyword" content="photography, contest, fip, Karnataka, <?php echo club_short_name_html(); ?>, <?php echo club_name_html(); ?>, India, digital, color, monochrome, travel, nature ">
 <meta name="author" content="<?php echo club_name_html(); ?>, <?php echo salon_email_html(); ?>">
 <meta name="robots" content="index, follow"><meta name="fragment" content="!">
@@ -11,34 +11,34 @@
 <!-- *** UPDATE THESE META TAGS for every Salon *** -->
 
 <!-- Meta Tags for Google+ -->
-<meta itemprop="name" content="<?php echo salon_title_html(); ?>">
-<meta itemprop="description" content="<?php echo salon_description_html(); ?>">
+<meta itemprop="name" content="<?php echo salon_title_display_html(); ?>">
+<meta itemprop="description" content="<?php echo salon_description_display_html(); ?>">
 <meta itemprop="image" content="<?php echo salon_logo_url_html(); ?>">
 
 <!-- Facebook Tags -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="<?php echo salon_website_url_html(); ?>">
-<meta property="og:title" content="<?php echo salon_title_html(); ?>">
-<meta property="og:description" content="<?php echo salon_description_html(); ?>">
+<meta property="og:title" content="<?php echo salon_title_display_html(); ?>">
+<meta property="og:description" content="<?php echo salon_description_display_html(); ?>">
 <meta property="og:image" content="<?php echo salon_logo_url_html(); ?>">
 <!-- <meta property="og:image_alt" content="https://salon.ypsbengaluru.in/img/IDS2026.png"> -->
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
-<meta property="og:site_name" content="<?php echo salon_title_html(); ?>">
+<meta property="og:site_name" content="<?php echo salon_title_display_html(); ?>">
 
 <!-- Twitter Tags -->
 <!-- Twitter Card data -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@ypsbengaluru">
-<meta name="twitter:title" content="<?php echo salon_title_html(); ?>">
-<meta name="twitter:description" content="<?php echo salon_description_html(); ?>">
+<meta name="twitter:title" content="<?php echo salon_title_display_html(); ?>">
+<meta name="twitter:description" content="<?php echo salon_description_display_html(); ?>">
 <meta name="twitter:creator" content="@ypsbengaluru">
 <meta name="twitter:image" content="<?php echo salon_logo_url_html(); ?>">
 
 <link rel="shortcut icon" type="<?php echo site_favicon_link_type_html(); ?>" href="<?php echo site_favicon_link_href_html(); ?>">
 
-<title><?php echo club_short_name_html(); ?> Salons</title>
+<title><?php echo club_short_name_html(); ?> <?php echo club_contest_label_html("Salons"); ?></title>
 
 <!-- CSS Global -->
 <link href="plugin/bootstrap/css/bootstrap.min.css" rel="stylesheet">

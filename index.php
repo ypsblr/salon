@@ -160,7 +160,7 @@ table th, td {
 							<h4 class="text-danger">Calendar</h4>
 						</div>
 						<div class="panel-body">
-							<h3 class="headline text-color" id="index-dates"><span class="border-color">Salon Calendar</span></h3>
+							<h3 class="headline text-color" id="index-dates"><span class="border-color"><?php echo club_contest_label_html("Salon Calendar"); ?></span></h3>
 							<table class="table table-bordered">
 								<tbody>
 								<tr>

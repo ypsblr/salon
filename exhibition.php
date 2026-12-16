@@ -111,7 +111,7 @@ if (date("Y-m-d") >= $salon['contest']['exhibition_start_date'] && date("Y-m-d")
 						<h2 class="text-color"><?= $contestName;?></h2>
 						<h3 class="first-child text text-color">GUEST BOOK</h3>
 						<p class="text-justify">
-							If you are a participant of the Salon. Please login before visiting this page. Other Guest visitors can continue and register.
+							<?php echo club_contest_label_html("If you are a participant of the Salon. Please login before visiting this page."); ?> Other Guest visitors can continue and register.
 						</p>
 						<?php
 							if (empty($visitor_email)) {

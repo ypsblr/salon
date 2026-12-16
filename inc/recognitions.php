@@ -2,8 +2,8 @@
 
 <div class="row">
 	<div class="col-lg-12 col-md-12 col-sm-12" >
-		<p>This Salon enjoys patronage from the following, internationally well-known, organization(s) offering certifications and honors to their members.
-			All <b>Acceptances</b> in this Salon will be eligible for claiming honors from these organization(s).
+		<p><?php echo club_contest_label_html("This Salon enjoys patronage from the following, internationally well-known, organization(s) offering certifications and honors to their members.
+			All "); ?><b>Acceptances</b><?php echo club_contest_label_html(" in this Salon will be eligible for claiming honors from these organization(s)."); ?>
 		</p>
 		<!-- Generate list of TABS -->
 		<ul class="nav nav-pills">

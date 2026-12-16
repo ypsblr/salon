@@ -155,7 +155,7 @@ if(isset($_SESSION['USER_ID'])) {
 						<div class="row">
 							<div class="col-sm-12">
 								<p class="text text-color" style="margin-left: 12px;">
-									NOTE: Age Proof is required only if you plan to avail any concessions offered by <?php echo club_short_name_html(); ?> Salons based on age. You are required to upload
+									NOTE: Age Proof is required only if you plan to avail any concessions offered by <?php echo club_short_name_html(); ?> <?php echo club_contest_label_html("Salons"); ?> based on age. You are required to upload
 									a valid document (PDF/JPEG) issued by Government or by School/College that contains your name and date-of-birth.
 								</p>
 								<div class="form-group">

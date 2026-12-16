@@ -104,32 +104,32 @@ function ec_print_ec_details($row) {
 <?php
 	if ($row['can_create_club']) {
 ?>
-		<li><b>Club</b> - Participant can enter a Club into the Salon.</li>
+		<li><b>Club</b> - <?php echo club_contest_label_html("Participant can enter a Club into the Salon."); ?></li>
 <?php
 	}
 	else {
 ?>
-		<li><b>Club</b> - Participant registered under <?=$entrant_category;?> category CANNOT create or enter a Club into the Salon.</li>
+		<li><b>Club</b> - Participant registered under <?=$entrant_category;?> category CANNOT create or enter a Club into <?php echo club_contest_label_html("the Salon"); ?>.</li>
 <?php
 	}
 	if ($row['fee_waived']) {
 ?>
-		<li><b>Free Participation</b> - Participant registered under <?=$entrant_category;?> category can upload pictures in all sections without paying Salon Fee.</li>
+		<li><b>Free Participation</b> - Participant registered under <?=$entrant_category;?> category can upload pictures in all sections without paying <?php echo club_contest_label_html("Salon Fee"); ?>.</li>
 <?php
 	}
 	else {
 ?>
-		<li><b>Fee payment required</b> - Participant registered under <?=$entrant_category;?> category must pay the required Salon Fee before pictures can be uploaded.</li>
+		<li><b>Fee payment required</b> - Participant registered under <?=$entrant_category;?> category must pay the required <?php echo club_contest_label_html("Salon Fee"); ?> before pictures can be uploaded.</li>
 <?php
 	}
 	if ($row['acceptance_reported']) {
 ?>
-		<li><b>Acceptance Reported</b> - Details of pictures accepted under the Salon will be reported to the organizations providing recognition to this Salon.</li>
+		<li><b>Acceptance Reported</b> - <?php echo club_contest_label_html("Details of pictures accepted under the Salon will be reported to the organizations providing recognition to this Salon."); ?></li>
 <?php
 	}
 	else {
 ?>
-		<li><b>No Acceptance, No reporting</b> - Pictures uploaded by participants who have registered under <?=$entrant_category;?> category are not eligible for reporting Acceptance to the organizations providing recognition to this Salon.</li>
+		<li><b>No Acceptance, No reporting</b> - Pictures uploaded by participants who have registered under <?=$entrant_category;?> category are not eligible for reporting Acceptance to the organizations providing recognition to <?php echo club_contest_label_html("this Salon"); ?>.</li>
 <?php
 	}
 ?>

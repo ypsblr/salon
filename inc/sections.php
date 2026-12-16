@@ -1,6 +1,6 @@
 <div class="panel panel-default">
 	<div class="panel-heading">
-		<h4 class="text-danger">SALON SECTIONS</h4>
+		<h4 class="text-danger"><?php echo club_contest_label_html("SALON SECTIONS"); ?></h4>
 	</div>
 	<div class="panel-body">
 		<!--<h3 class="headline text-color" id="index-sections">Sections</h3>-->

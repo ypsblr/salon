@@ -178,7 +178,7 @@ function refreshCaptcha(){
 								<div class="row">
 									<div class="col-sm-6"></div>
 									<div class="col-sm-6">
-										<label for="sponsor_id">Select the Salon *</label>
+										<label for="sponsor_id"><?php echo club_contest_label_html("Select the Salon"); ?> *</label>
 										<select name="yearmonth" class="form-control" id="yearmonth" required >
 										<?php
 											foreach($contests_with_sponsorship_open AS $yearmonth => $contest_name) {
@@ -200,7 +200,7 @@ function refreshCaptcha(){
 								<div class="row">
 									<div class="col-sm-6"></div>
 									<div class="col-sm-6">
-										<label for="sponsor_id">For Salon</label>
+										<label for="sponsor_id"><?php echo club_contest_label_html("For Salon"); ?></label>
 										<input type="text" class="form-control" value="<?= $sponsor_contest_name;?>" readonly>
 									</div>
 								</div>
@@ -377,7 +377,15 @@ $(document).ready(function(){
 		errorElement: "div",
 		errorClass: "valid-error",
 		submitHandler: function(form) {
-			// form.submit();
+			if (!getRecaptchaResponseToken()) {
+				swal({
+					title: "Captcha required",
+					text: "Please complete the “I’m not a robot” check, then click Sponsor Award again.",
+					icon: "warning",
+					confirmButtonText: "OK"
+				});
+				return false;
+			}
 			var formData = encryptFormData(new FormData(form));
 			$('#loader_img').show();
 			$.ajax({
@@ -406,6 +414,8 @@ $(document).ready(function(){
 
 						}
 						else{
+							if (response.msg && /robot|captcha/i.test(response.msg))
+								resetRecaptchaWidget();
 							swal({
 									title: "Save Failed",
 									text: "Something went wrong. Changes could not be saved: " + response.msg,

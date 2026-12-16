@@ -222,7 +222,7 @@ $campaign_media_list = ["cm_email" => "Email", "cm_website" => "Website", "cm_fr
 							<div class="form-group">
 								<div class="row">
 									<p class="text text-color" style="margin-left: 12px;">
-										NOTE: Age Proof is required only if you plan to avail any concessions offered by <?php echo club_short_name_html(); ?> Salons based on age. You are required to upload
+										NOTE: Age Proof is required only if you plan to avail any concessions offered by <?php echo club_short_name_html(); ?> <?php echo club_contest_label_html("Salons"); ?> based on age. You are required to upload
 										a valid document (PDF/JPEG) issued by Government or by School/College that contains your name and date-of-birth.
 									</p>
 									<div class="col-sm-6">
@@ -470,7 +470,7 @@ $campaign_media_list = ["cm_email" => "Email", "cm_website" => "Website", "cm_fr
 							<div class="form-group">
 								<div class="row">
 									<div class="col-sm-12">
-										<label for="campaign_media">How did you learn about the <?php echo club_short_name_html(); ?> Salon ? (check all that apply)</label>
+										<label for="campaign_media">How did you learn about the <?php echo club_short_name_html(); ?> <?php echo club_contest_label_html("Salon"); ?> ? (check all that apply)</label>
 										<div class="row">
 										<?php
 											foreach($campaign_media_list as $cm_tag => $cm_name) {

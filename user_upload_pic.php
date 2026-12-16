@@ -440,12 +440,12 @@ if(isset($_SESSION['USER_ID']) && ($tr_user['fee_waived'] ||
 															<?php
 																if ($contestIsNoToPastAcceptance > 0) {
 															?>
-															<li>Pictures that have won acceptances in the previous Salons of <?php echo club_name_html(); ?> are not eligible for upload
+															<li><?php echo club_contest_label_html("Pictures that have won acceptances in the previous Salons of "); ?><?php echo club_name_html(); ?><?php echo club_contest_label_html(" are not eligible for upload"); ?>
 																in this salon. The list of pictures that have won in acceptances in the past salons of <?php echo club_short_name_html(); ?> shown below is for reference only.</li>
 															<?php
 																}
 															?>
-															<li>Please read all the <a href="term_condition.php">Salon Rules</a> before uploading pictures</li>
+															<li>Please read all the <a href="term_condition.php"><?php echo club_contest_label_html("Salon Rules"); ?></a> before uploading pictures</li>
 														</ul>
 													</div>
 													<div class="col-sm-3">
@@ -865,19 +865,13 @@ if(isset($_SESSION['USER_ID']) && ($tr_user['fee_waived'] ||
 										<div class="panel panel-default">
 											<div class="panel-heading">
 												<h5 class="panel-title" style="color:red;">
-													<a data-toggle="collapse" href="#past_acceptances"><b>Pictures accepted in recent <?php echo club_short_name_html(); ?> Digital Salons</b></a>
+													<a data-toggle="collapse" href="#past_acceptances"><b><?php echo club_contest_label_html("Pictures accepted in recent "); ?><?php echo club_short_name_html(); ?><?php echo club_contest_label_html(" Digital Salons"); ?></b></a>
 												</h5>
 											</div>
 											<div class="panel-collapse <?php echo ($hide_past_acceptances ? 'collapse' : 'in');?>" id="past_acceptances">
 												<div class="panel-body">
-													<p class="text text-justified">As per Salon Terms and Conditions and as per generally accepted practices of the organizations
-															providing patronage to this Salon, your pictures that have won Acceptances (including awards / certificates of merits /
-															honorable mentions) in the past Salons of <?php echo club_short_name_html(); ?> are not eligible to be uploaded in this Salon. For your convenience, we
-															have listed below the pictures submitted by you in the salons of <?php echo club_short_name_html(); ?> since 2016.
-															These are meant to serve you as reference and are by no means exhaustive.</p>
-													<p class="text text-justify">You have the ultimate responsibility to adhere to the Terms and Conditions of the Salon and that of the
-															organizations providing patronage, to whom you may apply for honors. Please verify the submissions in the past before
-															uploading pictures under this salon.</p>
+													<p class="text text-justified"><?php echo club_contest_label_html("As per Salon Terms and Conditions and as per generally accepted practices of the organizations providing patronage to this Salon, your pictures that have won Acceptances (including awards / certificates of merits / honorable mentions) in the past Salons of "); ?><?php echo club_short_name_html(); ?><?php echo club_contest_label_html(" are not eligible to be uploaded in this Salon. For your convenience, we have listed below the pictures submitted by you in the salons of "); ?><?php echo club_short_name_html(); ?><?php echo club_contest_label_html(" since 2016. These are meant to serve you as reference and are by no means exhaustive."); ?></p>
+													<p class="text text-justify"><?php echo club_contest_label_html("You have the ultimate responsibility to adhere to the Terms and Conditions of the Salon and that of the organizations providing patronage, to whom you may apply for honors. Please verify the submissions in the past before uploading pictures under this salon."); ?></p>
 													<!-- Pictures from archives go here -->
 													<?php
 														// Get contest details
@@ -914,7 +908,7 @@ if(isset($_SESSION['USER_ID']) && ($tr_user['fee_waived'] ||
 															if (mysqli_num_rows($qpa) > 0) {
 													?>
 													<div class="row">
-														<h4 class="text text-color" style="padding-left: 10px;">Salon: <?php echo $pc_contest_name . " (" . substr($pc_yearmonth, 0, 4) . ")";?></h4>
+														<h4 class="text text-color" style="padding-left: 10px;"><?php echo club_contest_label_html("Salon"); ?>: <?php echo $pc_contest_name . " (" . substr($pc_yearmonth, 0, 4) . ")";?></h4>
 													<?php
 																$pics_in_row = 0;
 																while ($rpa = mysqli_fetch_array($qpa)) {

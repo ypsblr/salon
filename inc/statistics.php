@@ -281,7 +281,7 @@ function stub_color($stub) {
 
 <!-- MAIN -->
 <h2 class="headline text-color">
-	<span class="border-color">SALON STATISTICS</span>
+	<span class="border-color"><?php echo club_contest_label_html("SALON STATISTICS"); ?></span>
 </h2>
 
 <?php

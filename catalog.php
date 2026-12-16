@@ -299,10 +299,10 @@ function fmtd ($str) {
 				<!-- LEFT COLUMN -->
 				<div class="col-sm-8 col-md-8 col-lg-8" style="padding-left:3%">
 					<h2 class="headline first-child text-color">
-						<span class="border-color">All Salon Catalogs</span>
+						<span class="border-color"><?php echo club_contest_label_html("All Salon Catalogs"); ?></span>
 					</h2>
-					<p style="text-align:justify;"><?php echo club_name_html(); ?> has a rich heritage of conducting Salons since 1977.
-						We could finally pull together all the old Salon Catalogs in one place. You can see from these catalogs
+					<p style="text-align:justify;"><?php echo club_name_html(); ?> <?php echo club_contest_label_html("has a rich heritage of conducting Salons since 1977."); ?>
+						<?php echo club_contest_label_html("We could finally pull together all the old Salon Catalogs in one place."); ?> You can see from these catalogs
 						how <?php echo club_short_name_html(); ?> was nurtured into a healthy Photography Club by some of the top names in the field of photography
 						at that time.
 					</p>

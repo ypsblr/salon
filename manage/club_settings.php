@@ -13,7 +13,10 @@ include("inc/load_common_data.php");
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_club_settings'])) {
 	$values = array();
 	foreach (club_config_keys() as $key) {
-		$values[$key] = isset($_POST[$key]) ? $_POST[$key] : "";
+		if ($key === "display_contest_instead_of_salon")
+			$values[$key] = (isset($_POST[$key]) && $_POST[$key] === "1") ? "1" : "0";
+		else
+			$values[$key] = isset($_POST[$key]) ? $_POST[$key] : "";
 	}
 	$config_saved = club_config_save($values);
 	$logo_saved = true;
@@ -282,6 +285,18 @@ $config = club_config();
 									value="<?php echo salon_description_html(); ?>"
 									placeholder="44th National Salon by YPS">
 								<p class="text-muted small">Used for <code>og:description</code>, Twitter description, and related meta tags in the page header.</p>
+							</div>
+						</div>
+						<div class="row form-group">
+							<div class="col-sm-8">
+								<div class="checkbox">
+									<label for="display_contest_instead_of_salon">
+										<input type="checkbox" name="display_contest_instead_of_salon" id="display_contest_instead_of_salon" value="1"
+											<?php echo display_contest_instead_of_salon() ? "checked" : ""; ?>>
+										Display Contest in place of Salon
+									</label>
+								</div>
+								<p class="text-muted small">When enabled, public HTML labels that say Salon or SALON are shown as Contest or CONTEST on the member-facing site (not in manage, admin, or jury panel).</p>
 							</div>
 						</div>
 					</div>

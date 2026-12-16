@@ -50,8 +50,8 @@ display: none
 							<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
 							<p class="text-color lead">
 								*** IMPORTANT *** : Your profile matches a profile in the Blacklist published by patronage houses like FIP.
-								This will prevent you from participating in our Salons till it is cleared.
-								If you think that your profile has been incorrectly classified, please get in touch with the Salon Chairman.
+								<?php echo club_contest_label_html("This will prevent you from participating in our Salons till it is cleared."); ?>
+								<?php echo club_contest_label_html("If you think that your profile has been incorrectly classified, please get in touch with the Salon Chairman."); ?>
 							</p>
 						</div>
 					<?php
@@ -62,7 +62,7 @@ display: none
 
 						<div class="alert alert-warning">
 							<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-							<p><strong>Get started ! </strong> Participate in the Salon.
+							<p><strong>Get started ! </strong> <?php echo club_contest_label_html("Participate in the Salon."); ?>
 							<?php
 								if ($tr_user['yps_login_id'] == "") {
 									// Check if the participant is a member of a group with GROUP_PAYMENT options

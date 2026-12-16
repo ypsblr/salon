@@ -176,10 +176,10 @@ if(isset($_SESSION['USER_ID'])) {
 								<div class="row">
 									<div class="col-sm-12">
 										<label for="captcha">Agreement to Terms and Conditions</label>
-										<p>This Salon is governed by the following Terms and Conditions:</p>
+										<p><?php echo club_contest_label_html("This Salon is governed by the following Terms and Conditions:"); ?></p>
 										<ol type="A">
-											<li>Salon Terms and Conditions specified under <a href='term_condition.php' target='_blank'>the Rules Page</a></li>
-											<li>Terms and Conditions specified by the following organizations that have extended their patronage to the Salon.
+											<li><?php echo club_contest_label_html("Salon Terms and Conditions"); ?> specified under <a href='term_condition.php' target='_blank'>the Rules Page</a></li>
+											<li>Terms and Conditions specified by the following organizations that have extended their patronage to <?php echo club_contest_label_html("the Salon"); ?>.
 																			Click on the icons to go to their website to familiarize yourself with their terms and conditions,
 																			if you plan to apply for their certification/honor</li>
 										</ol>
@@ -246,7 +246,7 @@ if(isset($_SESSION['USER_ID'])) {
 									</div>
 									<div class="col-sm-3">
 										<br>
-										<button type="submit" class="btn btn-color pull-right" name="salon_registration">Register for the Salon</button>
+										<button type="submit" class="btn btn-color pull-right" name="salon_registration"><?php echo club_contest_label_html("Register for the Salon"); ?></button>
 									</div>
 								</div>
 							</div>

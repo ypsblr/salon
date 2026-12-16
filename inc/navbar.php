@@ -81,7 +81,7 @@ $row = mysqli_fetch_array($query);
 			?>
 				<?php if (isset($salonCount) && $salonCount > 1) { ?>
                     <li class="dropdown">
-                        <a href="#" class="dropdown-toggle bg-hover-color" data-toggle="dropdown">Recent Salons<b class="caret"></b></a>
+                        <a href="#" class="dropdown-toggle bg-hover-color" data-toggle="dropdown"><?php echo club_contest_label_html("Recent Salons"); ?><b class="caret"></b></a>
                         <ul class="dropdown-menu">
                         <?php
                             $sql = "SELECT yearmonth, contest_name FROM contest WHERE results_ready > 0 ORDER BY yearmonth DESC";

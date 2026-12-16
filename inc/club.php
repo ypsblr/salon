@@ -44,6 +44,7 @@ if (!function_exists("club_config")) {
 			"fp_number_label",
 			"currency_symbol",
 			"status_pending_actions_help",
+			"display_contest_instead_of_salon",
 		);
 	}
 
@@ -69,6 +70,26 @@ if (!function_exists("club_config")) {
 		$path = club_config_path();
 		$written = file_put_contents($path, implode("\n", $lines) . "\n", LOCK_EX);
 		return $written !== false;
+	}
+
+	function display_contest_instead_of_salon() {
+		$v = strtolower(trim((string) club_config("display_contest_instead_of_salon")));
+		return $v === "1" || $v === "true" || $v === "yes" || $v === "on";
+	}
+
+	/** Replace Salon/SALON (and plurals) in user-visible HTML text when the club setting is enabled. */
+	function club_contest_label($text) {
+		if (!display_contest_instead_of_salon() || $text === "")
+			return $text;
+		$text = preg_replace("/\bSALONS\b/u", "CONTESTS", $text);
+		$text = preg_replace("/\bSALON\b/u", "CONTEST", $text);
+		$text = preg_replace("/\bSalons\b/u", "Contests", $text);
+		$text = preg_replace("/\bSalon\b/u", "Contest", $text);
+		return $text;
+	}
+
+	function club_contest_label_html($text) {
+		return htmlspecialchars(club_contest_label($text), ENT_QUOTES, "UTF-8");
 	}
 
 	function club_config($key = null) {
@@ -170,7 +191,7 @@ if (!function_exists("club_config")) {
 		$map = array(
 			"{club_short_name}" => club_short_name_html(),
 		);
-		return str_replace(array_keys($map), array_values($map), $tpl);
+		return club_contest_label(str_replace(array_keys($map), array_values($map), $tpl));
 	}
 
 	/** Years since establishment (DateInterval from estd date to today). */
@@ -329,6 +350,10 @@ if (!function_exists("club_config")) {
 		return htmlspecialchars(salon_title(), ENT_QUOTES, "UTF-8");
 	}
 
+	function salon_title_display_html() {
+		return htmlspecialchars(club_contest_label(salon_title()), ENT_QUOTES, "UTF-8");
+	}
+
 	function salon_description() {
 		$desc = club_config("salon_description");
 		if ($desc === "")
@@ -338,6 +363,10 @@ if (!function_exists("club_config")) {
 
 	function salon_description_html() {
 		return htmlspecialchars(salon_description(), ENT_QUOTES, "UTF-8");
+	}
+
+	function salon_description_display_html() {
+		return htmlspecialchars(club_contest_label(salon_description()), ENT_QUOTES, "UTF-8");
 	}
 
 	function club_footer_about_default() {
@@ -373,7 +402,7 @@ if (!function_exists("club_config")) {
 			"{city}" => htmlspecialchars($city_name, ENT_QUOTES, "UTF-8"),
 			"{estd_year}" => htmlspecialchars($estd_year, ENT_QUOTES, "UTF-8"),
 		);
-		return str_replace(array_keys($map), array_values($map), $tpl);
+		return club_contest_label(str_replace(array_keys($map), array_values($map), $tpl));
 	}
 
 	function club_home_about_host_default() {
@@ -405,7 +434,7 @@ if (!function_exists("club_config")) {
 			"{estd_years}" => htmlspecialchars($years, ENT_QUOTES, "UTF-8"),
 			"{contest_name}" => htmlspecialchars($contest_name, ENT_QUOTES, "UTF-8"),
 		);
-		return str_replace(array_keys($map), array_values($map), $tpl);
+		return club_contest_label(str_replace(array_keys($map), array_values($map), $tpl));
 	}
 
 	function contact_email() {

@@ -352,13 +352,13 @@ foreach($ec_list as $ec => $ec_row) {
 
 							<h3 class="first-child text text-color">Participating Members</h3>
 							<hr>
-							<p>Add existing and new club members to the Salon as Participating Members. To be able to save and generate discount coupons,
+							<p><?php echo club_contest_label_html("Add existing and new club members to the Salon as Participating Members."); ?> To be able to save and generate discount coupons,
 								you should add the minimum number of members as per the Group Size selected by you. A confirmation email will be sent to
 								each member. You can add more members any time later. Changing the Group Size later will not benefit members who have already
 								registered and paid. The following rules apply for discounts:</p>
 							<ul>
 								<li>To avail the discount the member should register using the email address added by you.</li>
-								<li>The fees and discount applicable will be determined when the member enters the Salon.</li>
+								<li><?php echo club_contest_label_html("The fees and discount applicable will be determined when the member enters the Salon."); ?></li>
 							</ul>
 							<!-- TABLE OF GROUP EMAILS -->
 							<div class="row">

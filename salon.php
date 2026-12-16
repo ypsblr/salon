@@ -251,7 +251,7 @@ if (file_exists("salons/$yearmonth/blob/member_video.php")) {
 							<div id="salon-stats" class="panel panel-warning">
 								<div class="panel-heading">
 									<h2 class="text-center m-t-md">
-										<a data-toggle="collapse" data-parent="#salon-stats" href="#salon-stat-details">Salon Statistics</a>
+										<a data-toggle="collapse" data-parent="#salon-stats" href="#salon-stat-details"><?php echo club_contest_label_html("Salon Statistics"); ?></a>
 									</h2>
 								</div>
 								<div id="salon-stat-details" class="panel-collapse collapse in">
@@ -265,7 +265,7 @@ if (file_exists("salons/$yearmonth/blob/member_video.php")) {
 							<div id="salon-results" class="panel panel-warning">
 								<div class="panel-heading">
 									<h2 class="text-center m-t-md">
-										<a data-toggle="collapse" data-parent="#salon-results" href="#salon-result-details">Salon Results</a>
+										<a data-toggle="collapse" data-parent="#salon-results" href="#salon-result-details"><?php echo club_contest_label_html("Salon Results"); ?></a>
 									</h2>
 								</div>
 								<div id="salon-result-details" class="panel-collapse collapse in">
@@ -408,7 +408,7 @@ if (file_exists("salons/$yearmonth/blob/member_video.php")) {
 					</style>
 
 					<!-- Salon Committee -->
-					<h3 class="headline text-color"><span class="border-color">Salon Committee</span></h3>
+					<h3 class="headline text-color"><span class="border-color"><?php echo club_contest_label_html("Salon Committee"); ?></span></h3>
 					<?php
 						$sql = "SELECT * FROM team WHERE yearmonth = '$yearmonth' AND ( member_group = '' OR member_group = 'Salon Committee' ) ORDER BY level, sequence";
 						$tq = mysqli_query($DBCON, $sql) or sql_error($sql, mysqli_error($DBCON), __FILE__, __LINE__);
