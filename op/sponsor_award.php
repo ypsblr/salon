@@ -83,10 +83,18 @@ if ( (! empty($_SESSION['SALONBOND'])) && (! empty($_REQUEST['ypsd'])) ) {
 
     debug_to_console(1);
     
-	// Verify Google reCaptcha code for spam protection
-	if (strpos($_SERVER['HTTP_HOST'], "localhost") == false) {
-		if ( ! (isset($param['g-recaptcha-response']) && $param['g-recaptcha-response'] != "" && verify_recaptcha($param['g-recaptcha-response']) == "") ) {
-			handle_error("Click on I am not Robot before submitting !", __FILE__, __LINE__);
+	// Verify Google reCaptcha code for spam protection (Enterprise key pair used on sponsor flows)
+	if (strpos($_SERVER['HTTP_HOST'], "localhost") === false) {
+		$contact_recaptcha_secret = "6LfoEz8uAAAAAHA_ZslVImS5o_3fmBwwLTw7B8iq";
+		$captcha_token = isset($param['g-recaptcha-response']) ? trim((string) $param['g-recaptcha-response']) : "";
+		if ($captcha_token === "") {
+			handle_error("Please complete the captcha (I'm not a robot), then submit again.", __FILE__, __LINE__);
+		}
+		$captcha_err = verify_recaptcha($captcha_token, $contact_recaptcha_secret);
+		if ($captcha_err !== "") {
+			if (stripos($captcha_err, "timeout") !== false || stripos($captcha_err, "duplicate") !== false)
+				handle_error("Captcha expired. Please complete the captcha again, then click Update & Pay.", __FILE__, __LINE__);
+			handle_error("Captcha verification failed. Please complete the captcha again, then click Update & Pay.", __FILE__, __LINE__);
 		}
 	}
 

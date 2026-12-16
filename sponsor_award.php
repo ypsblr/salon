@@ -43,8 +43,8 @@ $sponsor_award_id = empty($_REQUEST['awid']) ? 0 : $_REQUEST['awid'];
 <head>
 <?php include_once("inc/header.php"); ?>
 
-<!-- Google reCaptcha -->
-<script src='https://www.google.com/recaptcha/api.js' async defer></script>
+<!-- Google reCaptcha Enterprise (same keys as sponsor.php / contact_us.php) -->
+<script src="https://www.google.com/recaptcha/enterprise.js"></script>
 
 <script type='text/javascript'>
 function refreshCaptcha(){
@@ -410,7 +410,7 @@ function refreshCaptcha(){
 								<div class="row">
 									<div class="col-sm-3"></div>
 									<div class="col-lg-6 col-md-6 col-sm-6">
-										<div class="g-recaptcha" data-sitekey="6LfpiFQUAAAAALdj6b1ZSgKJjh7LQkxXo_Xs2KNu"></div>
+										<div class="g-recaptcha" data-sitekey="6LfoEz8uAAAAAFlDd-17AC3YcWZ0UcdLtrQ_jE17" data-action="LOGIN"></div>
 									</div>
 									<div class="col-sm-3">
 										<br>
@@ -576,9 +576,17 @@ function delete_sponsorship(index, this_sponsorship) {
 			return;
 		}
 
+		let captchaToken = getRecaptchaResponseToken();
+		if (!captchaToken) {
+			swal("Captcha required", "Please complete the “I’m not a robot” check, then try again.", "warning");
+			return;
+		}
+
 		// Copy to submission form and submit
 		let formData = new FormData($("#sponsorship-form").get(0));
-		let ypsd = CryptoJS.AES.encrypt(jsonFormData(formData), "<?= SALONBOND;?>", { format: CryptoJSAesJson }).toString();
+		let fields = JSON.parse(jsonFormData(formData));
+		fields["g-recaptcha-response"] = captchaToken;
+		let ypsd = CryptoJS.AES.encrypt(JSON.stringify(fields), "<?= SALONBOND;?>", { format: CryptoJSAesJson }).toString();
 		$("#ypsd").val(ypsd);
 		$("#submission_form").submit();
 
