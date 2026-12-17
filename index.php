@@ -212,7 +212,7 @@ table th, td {
 								<tr>
 									<td>Announcement of Results</td>
 									<td><?php echo date(DATE_FORMAT, strtotime($resultsDate));?></td>
-									<td>The results will be posted on the salon website. Each entrant would also receive an email intimation of the same.</td>
+									<td>The results will be posted on the <?php echo club_contest_label_html("salon"); ?> website. Each entrant would also receive an email intimation of the same.</td>
 								</tr>
 								<tr>
 									<td><?=$exhibitionName;?></td>

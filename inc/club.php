@@ -85,6 +85,7 @@ if (!function_exists("club_config")) {
 		$text = preg_replace("/\bSALON\b/u", "CONTEST", $text);
 		$text = preg_replace("/\bSalons\b/u", "Contests", $text);
 		$text = preg_replace("/\bSalon\b/u", "Contest", $text);
+		$text = preg_replace("/\bsalon\b/u", "contest", $text);
 		return $text;
 	}
 
