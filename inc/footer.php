@@ -27,8 +27,10 @@ color:#fff !important;
 						<?php echo city_html(); ?>, <?php echo state_html(); ?>,<br/>
                         <?php echo country_html(); ?> - <?php echo pincode_html(); ?>.<br/>
 						Email: <a href="mailto:<?php echo salon_email_html(); ?>" class="white"><?php echo salon_email_html(); ?></a><br/>
-						Phone: <?php echo host_phone_html(); ?>
-						<br><br>
+						<?php if (trim(host_phone()) !== "") { ?>
+						    Phone: <?php echo host_phone_html(); ?><br/>
+						<?php } ?>
+						<br>
 						<a href="<?php echo yps_website_without_www_html(); ?>" target="_blank"  class="white"><i class="fa fa-globe"></i> <?php echo yps_website_link_label_html(); ?></a><br/>
 						<a href="<?php echo facebook_url_html(); ?>" target="_blank" class="white"><i class="fa fa-facebook-square"></i> <?php echo facebook_link_label_html(); ?></a><br/>
 						<a href="<?php echo membership_join_url_html(); ?>" target="_blank" class="white"><i class="fa fa-globe"></i> <?php echo membership_join_label_html(); ?></a>
