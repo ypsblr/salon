@@ -387,7 +387,7 @@ if(isset($_SESSION['USER_ID'])) {
 											<div class="col-sm-8">
 												<label  for="club_name">Club Name</label>
 												<!--<input type="text" name="club_name" class="form-control text-uppercase" id="club_name" value="<?= $tr_user['club_name'];?>" required >-->
-												<input type="text" name="club_name" class="form-control text-uppercase" id="club_name" value="<?= $tr_user['club_name'];?>" required readonly>
+												<input type="text" name="club_name" class="form-control text-uppercase" id="club_name" value="<?= $tr_user['club_name'];?>" readonly>
 											</div>
 											<!--<div class="col-sm-4">
 												<label  for="club_type">Type</label>
@@ -610,40 +610,71 @@ if(isset($_SESSION['USER_ID'])) {
 	<script src="plugin/select2/js/select2.min.js"></script>	<!-- For selection club -->
 
 	<script>
+		function clubIsSelected(club_id) {
+			return club_id !== undefined && club_id !== null && String(club_id) !== "" && String(club_id) !== "0";
+		}
+
+		function hideClubForm() {
+			$("#club_name").val("");
+			$("#club_contact").val("");
+			$("#make_me_club_contact").prop("checked", false);
+			$("#club_type").val("");
+			$("#club_website").val("");
+			$("#club_address").val("");
+			$("#club_logo_preview").attr("src", "/res/club/club.jpg");
+			$("#club_form").hide();
+		}
+
+		function showClubForm() {
+			$("#club_form").show();
+		}
+
+		// Select2 can emit a select with an empty id on blur/submit.
+		// In JS, "" == 0 is true, which was hiding #club_form after save.
+		function syncClubFormVisibility() {
+			var club_id = $("#club_id").val();
+			var selected = $("#club_select").val();
+			if (club_id === "new") {
+				showClubForm();
+				return;
+			}
+			if ((!club_id || String(club_id) === "0") && clubIsSelected(selected))
+				$("#club_id").val(selected);
+			if (clubIsSelected($("#club_id").val()) || clubIsSelected(selected))
+				showClubForm();
+		}
+
 		$("#club_select").select2({
 			tags: true,
 		});
 
 		// Select control to hide add new club if an existing club is selected
 		$("#club_select").on("select2:select", function (e) {
-			if (e.params.data.id == e.params.data.text) {
+			var selected_id = (e.params && e.params.data) ? e.params.data.id : "";
+			var selected_text = (e.params && e.params.data) ? e.params.data.text : "";
+			if (selected_id === undefined || selected_id === null || String(selected_id) === "")
+				return;
+			if (selected_id == selected_text) {
 				// New tag
-				if (e.params.data.text.match(/yps/i) || e.params.data.text.match(/youth *photo.*soc.*/i) || e.params.data.text.toLowerCase().indexOf(<?= json_encode(strtolower(club_name())) ?>) !== -1 || e.params.data.text.toLowerCase().indexOf(<?= json_encode(strtolower(club_short_name())) ?>) !== -1)
+				if (selected_text.match(/yps/i) || selected_text.match(/youth *photo.*soc.*/i) || selected_text.toLowerCase().indexOf(<?= json_encode(strtolower(club_name())) ?>) !== -1 || selected_text.toLowerCase().indexOf(<?= json_encode(strtolower(club_short_name())) ?>) !== -1)
 					$("#club-contact").html(<?= json_encode("Invalid club name. Cannot use names " . club_short_name() . " or " . club_name()) ?>);
 				else {
 					$("#club_id").val("new");	// store selection in hidden variable
-					$("#club_name").val(e.params.data.text.toUpperCase());
+					$("#club_name").val(selected_text.toUpperCase());
 					$("#club_contact").val('<?= $tr_user['profile_name'];?>');
 					$("#make_me_club_contact").prop("checked", true);
 					$("#club_type").val("CLUB");
 					$("#club_website").val("");
 					$("#club_address").val("");
 					$("#club_logo_preview").attr("src", "/res/club/club.jpg");
-					$("#club_form").show();
+					showClubForm();
 				}
 			}
 			else {
-				let club_id = e.params.data.id;
+				let club_id = selected_id;
 				$("#club_id").val(club_id);	// store selection in hidden variable
-				if (club_id == 0) {
-					$("#club_name").val("");
-					$("#club_contact").val("");
-					$("#make_me_club_contact").prop("checked", false);
-					$("#club_type").val("");
-					$("#club_website").val("");
-					$("#club_address").val("");
-					$("#club_logo_preview").attr("src", "/res/club/club.jpg");
-					$("#club_form").hide();
+				if (String(club_id) === "0") {
+					hideClubForm();
 				}
 				else {
 					$.post("ajax/get_club_details.php", {club_id}, function (response) {
@@ -659,7 +690,7 @@ if(isset($_SESSION['USER_ID'])) {
 							$("#club_website").val(data.club.club_website);
 							$("#club_address").val(data.club.club_address);
 							$("#club_logo_preview").attr("src", "/res/club/" + data.club.club_logo);
-							$("#club_form").show();
+							showClubForm();
 						}
 					});
 				}
@@ -667,6 +698,10 @@ if(isset($_SESSION['USER_ID'])) {
 		});
 
 		$("#country_id").select2();
+
+		$(document).ready(function() {
+			syncClubFormVisibility();
+		});
 	</script>
 
 
@@ -843,8 +878,12 @@ $(document).ready(function() {
 				filesizekb : 512,
 			},
 			club_name : {
-				required: true,
-				club_name: '-',
+				required: {
+					depends: function() { return clubIsSelected($("#club_id").val()) || $("#club_id").val() === "new"; }
+				},
+				club_name: {
+					depends: function() { return clubIsSelected($("#club_id").val()) || $("#club_id").val() === "new"; }
+				},
 				remote: {
 					param: {
 						url: "ajax/validate_club_name.php",
@@ -854,10 +893,18 @@ $(document).ready(function() {
 							club_id : function() { return $("#club_id").val(); },
 						}
 					},
-					// depends: true, // function () { return $("#club_id").val() == "new"; },
+					depends: function() { return clubIsSelected($("#club_id").val()) || $("#club_id").val() === "new"; },
 				}
 			},
-			club_address : {required: true, minlength: 11},
+			club_address : {
+				required: {
+					depends: function() { return clubIsSelected($("#club_id").val()) || $("#club_id").val() === "new"; }
+				},
+				minlength: {
+					param: 11,
+					depends: function() { return clubIsSelected($("#club_id").val()) || $("#club_id").val() === "new"; }
+				}
+			},
 			club_logo : {
 				extension: "jpg,jpeg",
 				filesizekb : 512,
@@ -1006,10 +1053,18 @@ $(document).ready(function() {
 				remote: "Invaild Captcha Code..",
 			},
 		},
-		errorElement: "div",
+		errorElement: "span",
 		errorClass: "valid-error",
+		errorPlacement: function(error, element) {
+			error.css("display", "block");
+			error.insertAfter(element);
+		},
+		invalidHandler: function() {
+			syncClubFormVisibility();
+		},
 		submitHandler: function(form) {
 				//form.submit();
+				syncClubFormVisibility();
 				var formData = encryptFormData(new FormData(form));
 				$('#loader_img').show();
 				$.ajax({
