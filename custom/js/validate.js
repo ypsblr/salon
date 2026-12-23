@@ -136,9 +136,14 @@ jQuery.validator.addMethod(
 	"Incorrect name ! Enter Full Name, not just the first name ! Name cannot contain numbers and special characters !"
 );
 
-// Reject unallowed club_names
+// Reject reserved host club names (YPS salons only; see YPS_SALON from get_contest.php).
+function yps_salon_club_name_checks_enabled() {
+	return typeof YPS_SALON !== "undefined" && Number(YPS_SALON) === 1;
+}
+
 function club_name_ok (club_name) {
-	// If name does not contain space separating first and last name, reject
+	if (!yps_salon_club_name_checks_enabled())
+		return true;
 	if (club_name.match(/yps/i) || club_name.match(/^youth.*photo.*soc.*$/i))
 		return;
 	if (typeof CLUB_NAME === "string" && CLUB_NAME !== "" && club_name.toLowerCase().indexOf(CLUB_NAME.toLowerCase()) !== -1)

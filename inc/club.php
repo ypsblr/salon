@@ -129,6 +129,12 @@ if (!function_exists("club_config")) {
 		return $name;
 	}
 
+	/** True when the active contest has is_yps_salon set (see inc/get_contest.php). */
+	function contest_is_yps_salon() {
+		global $ypsSalon;
+		return !empty($ypsSalon) && (int) $ypsSalon === 1;
+	}
+
 	function club_short_name_html() {
 		return htmlspecialchars(club_short_name(), ENT_QUOTES, "UTF-8");
 	}

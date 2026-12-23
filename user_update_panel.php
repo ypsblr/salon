@@ -656,7 +656,7 @@ if(isset($_SESSION['USER_ID'])) {
 				return;
 			if (selected_id == selected_text) {
 				// New tag
-				if (selected_text.match(/yps/i) || selected_text.match(/youth *photo.*soc.*/i) || selected_text.toLowerCase().indexOf(<?= json_encode(strtolower(club_name())) ?>) !== -1 || selected_text.toLowerCase().indexOf(<?= json_encode(strtolower(club_short_name())) ?>) !== -1)
+				if (typeof YPS_SALON !== "undefined" && Number(YPS_SALON) === 1 && (selected_text.match(/yps/i) || selected_text.match(/youth *photo.*soc.*/i) || selected_text.toLowerCase().indexOf(<?= json_encode(strtolower(club_name())) ?>) !== -1 || selected_text.toLowerCase().indexOf(<?= json_encode(strtolower(club_short_name())) ?>) !== -1))
 					$("#club-contact").html(<?= json_encode("Invalid club name. Cannot use names " . club_short_name() . " or " . club_name()) ?>);
 				else {
 					$("#club_id").val("new");	// store selection in hidden variable
@@ -848,7 +848,7 @@ function loadAvatar(input, target) {
 <script src="plugin/validate/js/jquery.validate.min.js"></script>
 
 <!-- Custom Validation Functions -->
-<script>var CLUB_NAME = <?= json_encode(club_name()) ?>; var CLUB_SHORT_NAME = <?= json_encode(club_short_name()) ?>;</script>
+<script>var CLUB_NAME = <?= json_encode(club_name()) ?>; var CLUB_SHORT_NAME = <?= json_encode(club_short_name()) ?>; var YPS_SALON = <?= contest_is_yps_salon() ? 1 : 0 ?>;</script>
 <script src="custom/js/validate.js"></script>
 
 <!-- Custom Validation for updateInfoForm -->
