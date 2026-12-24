@@ -33,6 +33,7 @@ if ( (! empty($_SESSION['admin_id'])) && (! empty($_SESSION['admin_yearmonth']))
 		die();
 	}
 	$admin_contest = mysqli_fetch_array($query);
+	$ypsSalon = (isset($admin_contest["is_yps_salon"]) && (int) $admin_contest["is_yps_salon"] === 1) ? 1 : 0;
 	$admin_contest_name = $admin_contest['contest_name'];
 	$contest_open = (date_tz(date("Y-m-d"), $admin_contest['submission_timezone']) >= $admin_contest['registration_start_date'] &&
 						date_tz(date("Y-m-d"), $admin_contest['submission_timezone']) <= $admin_contest['registration_last_date']);

@@ -422,7 +422,7 @@ div#loader_img img {
 
 			<!-- Download <?php echo club_short_name_html(); ?> Member List with proper permission -->
 			<?php
-			if ( ( has_permission($member_permissions, ["admin", "chairman", "secretary", "manager", "admin"]) ) ) {
+			if ( contest_is_yps_salon() && has_permission($member_permissions, ["admin", "chairman", "secretary", "manager"]) ) {
 			?>
 			<li class="">
 				<li class="">
@@ -437,7 +437,7 @@ div#loader_img img {
 
 			<!-- Upload <?php echo club_short_name_html(); ?> Member List with proper permission -->
 			<?php
-			if ( ( has_permission($member_permissions, ["admin", "chairman", "secretary", "manager", "admin"]) ) ) {
+			if ( contest_is_yps_salon() && has_permission($member_permissions, ["admin", "chairman", "secretary", "manager"]) ) {
 			?>
 			<li class="">
 				<li class="<?php echo ($self == 'upload_yps_member.php') ? 'active' : '';?>">
